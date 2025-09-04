@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvv6y7byqwf3i"]
+
+[ext_resource type="Texture2D" uid="uid://de1sgpg6eqyoo" path="res://Tiles/Sand.png" id="1_cnnf3"]
+
+[node name="Map1" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cnnf3")
+stretch_mode = 1

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c4kdda3wme815"
+path="res://.godot/imported/chicken-banana.mp3-13604ebf194486e919537faec0267688.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/chicken-banana.mp3"
+dest_files=["res://.godot/imported/chicken-banana.mp3-13604ebf194486e919537faec0267688.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://manxgbn3jv4c"]
+
+[ext_resource type="Script" path="res://Siegequipment/Armoredbank.gd" id="1_emovv"]
+[ext_resource type="Texture2D" uid="uid://dsay8l5riabey" path="res://Sprites/Armoredbank.png" id="2_voxjg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ulroo"]
+size = Vector2(32, 32)
+
+[node name="Armoredbank" type="StaticBody2D" groups=["Fortress"]]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_emovv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 1, 1)
+texture = ExtResource("2_voxjg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_ulroo")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Attack" to="." method="_on_attack_timeout"]

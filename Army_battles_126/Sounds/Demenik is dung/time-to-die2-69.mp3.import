@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drror4blg0ck4"
+path="res://.godot/imported/time-to-die2-69.mp3-2ef059ce493a93ac45b54465398981da.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/time-to-die2-69.mp3"
+dest_files=["res://.godot/imported/time-to-die2-69.mp3-2ef059ce493a93ac45b54465398981da.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

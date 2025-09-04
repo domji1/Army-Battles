@@ -1,0 +1,118 @@
+[gd_scene load_steps=3 format=3 uid="uid://cah6tyqc23r7p"]
+
+[ext_resource type="Texture2D" uid="uid://de1sgpg6eqyoo" path="res://Tiles/Sand.png" id="1_kaprh"]
+[ext_resource type="PackedScene" uid="uid://cmun4hfljby5u" path="res://Entities/Sandbag.tscn" id="2_c6hn8"]
+
+[node name="Map2" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kaprh")
+stretch_mode = 1
+
+[node name="Sandbag" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(135, 93)
+
+[node name="Sandbag2" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(273, 119)
+
+[node name="Sandbag3" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(138, 192)
+
+[node name="Sandbag4" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(230, 245)
+
+[node name="Sandbag5" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(82, 295)
+
+[node name="Sandbag6" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(261, 393)
+
+[node name="Sandbag7" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(138, 497)
+
+[node name="Sandbag8" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(305, 311)
+
+[node name="Sandbag9" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(261, 504)
+
+[node name="Sandbag10" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(394, 580)
+
+[node name="Sandbag11" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(78, 609)
+
+[node name="Sandbag12" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(391, 401)
+
+[node name="Sandbag13" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(404, 241)
+
+[node name="Sandbag14" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(403, 93)
+
+[node name="Sandbag15" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(1017, 93)
+player = 2
+
+[node name="Sandbag16" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(879, 119)
+player = 2
+
+[node name="Sandbag17" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(-138000, 192)
+player = 2
+
+[node name="Sandbag18" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(922, 245)
+player = 2
+
+[node name="Sandbag19" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(1070, 295)
+player = 2
+
+[node name="Sandbag20" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(891, 393)
+player = 2
+
+[node name="Sandbag21" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(1014, 497)
+player = 2
+
+[node name="Sandbag22" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(847, 311)
+player = 2
+
+[node name="Sandbag23" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(891, 504)
+player = 2
+
+[node name="Sandbag24" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(758, 580)
+player = 2
+
+[node name="Sandbag25" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(1074, 609)
+player = 2
+
+[node name="Sandbag26" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(761, 401)
+player = 2
+
+[node name="Sandbag27" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(748, 241)
+player = 2
+
+[node name="Sandbag28" parent="." instance=ExtResource("2_c6hn8")]
+position = Vector2(749, 93)
+player = 2

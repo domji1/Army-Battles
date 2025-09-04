@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://8mibbglhcb2b"
+path="res://.godot/imported/mao-zedong-propaganda-music-red-sun-in-the-sky.mp3-6db80d89670e9ab7b28f5c5e7d05a531.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/mao-zedong-propaganda-music-red-sun-in-the-sky.mp3"
+dest_files=["res://.godot/imported/mao-zedong-propaganda-music-red-sun-in-the-sky.mp3-6db80d89670e9ab7b28f5c5e7d05a531.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

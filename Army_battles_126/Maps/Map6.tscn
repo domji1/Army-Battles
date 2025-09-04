@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://b8vnuccgfnbst"]
+
+[ext_resource type="Script" path="res://Maps/Map6.gd" id="1_4n84g"]
+[ext_resource type="Texture2D" uid="uid://de1sgpg6eqyoo" path="res://Tiles/Sand.png" id="1_kbjg2"]
+[ext_resource type="Texture2D" uid="uid://baq53v75cdon8" path="res://Sprites/white.png" id="3_8y88e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycsp8"]
+size = Vector2(1847, 1046)
+
+[sub_resource type="Curve" id="Curve_8g2d6"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.488827, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_wc80e"]
+_data = [Vector2(0.0139665, 0), 0.0, 0.0, 0, 0, Vector2(0.505587, 0.163183), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Map6" type="Node2D"]
+script = ExtResource("1_4n84g")
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kbjg2")
+stretch_mode = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(581, 327)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+position = Vector2(145.5, -67)
+shape = SubResource("RectangleShape2D_ycsp8")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Area2D"]
+amount = 100
+texture = ExtResource("3_8y88e")
+emission_shape = 3
+emission_rect_extents = Vector2(581, 327)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+split_scale = true
+scale_curve_x = SubResource("Curve_8g2d6")
+scale_curve_y = SubResource("Curve_wc80e")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

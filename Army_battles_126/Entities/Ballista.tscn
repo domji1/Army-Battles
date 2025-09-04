@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://bf6ly661e2fmj"]
+
+[ext_resource type="Script" path="res://Entities/Ballista.gd" id="1_m6cpr"]
+[ext_resource type="Texture2D" uid="uid://b4thr0fcvy733" path="res://Sprites/Ballista.png" id="2_15qga"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_6nj8j"]
+[ext_resource type="AudioStream" uid="uid://dc4pyrtjpja8" path="res://Sounds/Sniper/gun-shot-1-7069.mp3" id="5_woau4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Ballista" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_m6cpr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_15qga")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Shoot" parent="." instance=ExtResource("4_6nj8j")]
+volume_db = -10.0
+sound = Array[AudioStream]([ExtResource("5_woau4")])

@@ -1,0 +1,57 @@
+[gd_scene load_steps=12 format=3 uid="uid://21x1x2hpq02n"]
+
+[ext_resource type="Script" path="res://Entities/Spirit.gd" id="1_yeugn"]
+[ext_resource type="Texture2D" uid="uid://rl1p6meckqn2" path="res://Sprites/Spirit.png" id="2_gmasf"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_j6xbw"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_6ptww"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_cix58"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_rcsvy"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_tfqxv"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_6hfh1"]
+[ext_resource type="PackedScene" uid="uid://8i1xuj1qcwfc" path="res://Effects/Teleport.tscn" id="9_bmvfc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Spirit" type="CharacterBody2D" groups=["Entity"]]
+modulate = Color(0.5, 0.5, 1, 1)
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_yeugn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_gmasf")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+
+[node name="Punch" parent="." instance=ExtResource("3_j6xbw")]
+sound = Array[AudioStream]([ExtResource("4_6ptww"), ExtResource("5_cix58"), ExtResource("6_rcsvy"), ExtResource("7_tfqxv"), ExtResource("8_6hfh1")])
+
+[node name="Dietotime" type="Timer" parent="."]
+wait_time = 5.25
+one_shot = true
+autostart = true
+
+[node name="Teleport" parent="." instance=ExtResource("9_bmvfc")]
+scale = Vector2(0.5, 0.5)
+speed_scale = 2.0
+script = null
+
+[connection signal="timeout" from="Dietotime" to="." method="_on_dietotime_timeout"]

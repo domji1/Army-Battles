@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bmcrgikb7kipc"
+path="res://.godot/imported/tu-tu-tu-du-max-verstappen.mp3-d9f06a78d99fbb8e3fc830c0bb6d9613.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/tu-tu-tu-du-max-verstappen.mp3"
+dest_files=["res://.godot/imported/tu-tu-tu-du-max-verstappen.mp3-d9f06a78d99fbb8e3fc830c0bb6d9613.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

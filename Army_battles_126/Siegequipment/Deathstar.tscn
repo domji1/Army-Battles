@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://w5p0chdelaoo"]
+
+[ext_resource type="Texture2D" uid="uid://dr43uanh8ta53" path="res://Sprites/Deathstar.png" id="1_k2jy8"]
+[ext_resource type="Script" path="res://Siegequipment/Deathstar.gd" id="1_y366s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sysoh"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c17i0"]
+radius = 30774.7
+
+[node name="Deathstar" type="StaticBody2D" groups=["Fortress"]]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_y366s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.699653, 0.699653, 0.699653, 1)
+texture = ExtResource("1_k2jy8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sysoh")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_c17i0")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(13, 0)
+scale = Vector2(0.6, 0.6)

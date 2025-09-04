@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://do33ymo6nnpba"]
+
+[ext_resource type="Texture2D" uid="uid://dlk0l7tv141l0" path="res://Sprites/Siegecannon.png" id="1_0urc4"]
+[ext_resource type="Script" path="res://Entities/Siegecannon.gd" id="1_mhu1l"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_x7p66"]
+[ext_resource type="AudioStream" uid="uid://dc4pyrtjpja8" path="res://Sounds/Sniper/gun-shot-1-7069.mp3" id="5_6c0g6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuw1w"]
+size = Vector2(1162, 32)
+
+[node name="Siegecannon" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_mhu1l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0urc4")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(581, 0)
+shape = SubResource("RectangleShape2D_iuw1w")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Shoot" parent="." instance=ExtResource("4_x7p66")]
+volume_db = -10.0
+sound = Array[AudioStream]([ExtResource("5_6c0g6")])
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(1162, 0)

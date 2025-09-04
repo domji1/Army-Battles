@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ccoery3pfwg7k"
+path="res://.godot/imported/fnaf-1-music-box.mp3-acf7fac145c7e2621f0f10c09aa03d5e.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/fnaf-1-music-box.mp3"
+dest_files=["res://.godot/imported/fnaf-1-music-box.mp3-acf7fac145c7e2621f0f10c09aa03d5e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

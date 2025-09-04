@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://dohydllryj8wm"]
+
+[ext_resource type="Script" path="res://Entities/Coinscraper.gd" id="1_upuyt"]
+[ext_resource type="Texture2D" uid="uid://c2f5f8tfh6b48" path="res://Sprites/Coinscraper.png" id="2_8rvnl"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_7uiej"]
+[ext_resource type="AudioStream" uid="uid://dy84sdn8px2y4" path="res://Sounds/Robotpunch/WallShot3.mp3" id="6_m40xu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Coinscraper" type="CharacterBody2D" groups=["Entity"]]
+modulate = Color(1, 0.5, 0.5, 1)
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_upuyt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_8rvnl")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(50, 0)
+
+[node name="Punch" parent="." instance=ExtResource("4_7uiej")]
+sound = Array[AudioStream]([ExtResource("6_m40xu")])
+
+[node name="Goldgiveaway" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Goldgiveaway" to="." method="_on_goldgiveaway_timeout"]

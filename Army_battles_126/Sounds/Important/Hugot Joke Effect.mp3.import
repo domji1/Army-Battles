@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtsuk4bqp1dl0"
+path="res://.godot/imported/Hugot Joke Effect.mp3-a07981caaa23577b04b68da1368ef905.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Hugot Joke Effect.mp3"
+dest_files=["res://.godot/imported/Hugot Joke Effect.mp3-a07981caaa23577b04b68da1368ef905.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

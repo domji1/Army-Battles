@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dn0r86d5xhvev"]
+
+[ext_resource type="Script" path="res://Effects/RandomSound.gd" id="1_l7uge"]
+
+[node name="RandomSound" type="AudioStreamPlayer"]
+script = ExtResource("1_l7uge")

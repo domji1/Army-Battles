@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbovtj723q2da"]
+
+[ext_resource type="Texture2D" uid="uid://dkgob5eg43sdb" path="res://Sprites/Controllershot.png" id="1_dekpc"]
+
+[node name="Cursed" type="Sprite2D"]
+modulate = Color(1, 0, 1, 1)
+z_index = 1
+texture = ExtResource("1_dekpc")

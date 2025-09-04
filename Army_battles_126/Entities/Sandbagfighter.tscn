@@ -1,0 +1,45 @@
+[gd_scene load_steps=11 format=3 uid="uid://dg6lmjv07ownr"]
+
+[ext_resource type="Script" path="res://Entities/Sandbagfighter.gd" id="1_eaid6"]
+[ext_resource type="Texture2D" uid="uid://dyjb7o5m75yxq" path="res://Sprites/Sandbagfighter.png" id="1_ogxql"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_dewxe"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_es27j"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_ir7mo"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_e2s24"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_v0j06"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_gb436"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Sandbagfighter" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_eaid6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ogxql")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_dewxe")]
+sound = Array[AudioStream]([ExtResource("4_es27j"), ExtResource("5_ir7mo"), ExtResource("6_e2s24"), ExtResource("7_v0j06"), ExtResource("8_gb436")])

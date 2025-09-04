@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://b3ov8bplpsw1l"]
+
+[ext_resource type="Script" path="res://Entities/Shieldbarer.gd" id="1_ktwrp"]
+[ext_resource type="Texture2D" uid="uid://gii70kxotc5l" path="res://Sprites/Shieldbarer.png" id="2_kw2gk"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_b0616"]
+[ext_resource type="AudioStream" uid="uid://c8iygp31qi2h7" path="res://Sounds/Shieldbarer/shield-guard-6963.mp3" id="4_y74nc"]
+[ext_resource type="Script" path="res://Entities/Shield.gd" id="9_rxwgq"]
+[ext_resource type="Texture2D" uid="uid://bj7vggh4sy727" path="res://Sprites/Shield.png" id="10_541sw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1di4p"]
+size = Vector2(16, 40)
+
+[node name="Shieldbarer" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_ktwrp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_kw2gk")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Shieldbrakes" parent="." instance=ExtResource("3_b0616")]
+volume_db = 10.0
+sound = Array[AudioStream]([ExtResource("4_y74nc")])
+
+[node name="Shield" type="CharacterBody2D" parent="."]
+position = Vector2(4, 0)
+script = ExtResource("9_rxwgq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield"]
+position = Vector2(26, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("10_541sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shield"]
+position = Vector2(26, 0)
+shape = SubResource("RectangleShape2D_1di4p")
+
+[node name="Spawn" type="Timer" parent="Shield"]
+
+[node name="Attack" type="Timer" parent="Shield"]

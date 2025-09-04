@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://p24c2s7a2yb4"]
+
+[ext_resource type="Script" path="res://Entities/Turretplacer.gd" id="1_d5llc"]
+[ext_resource type="Texture2D" uid="uid://cob3kp56p5o5x" path="res://Sprites/Turretplacer.png" id="2_5vrdi"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_jev1b"]
+[ext_resource type="AudioStream" uid="uid://dphh4mpn0xlar" path="res://Sounds/Archer/Bow Impact Sound.mp3" id="5_ncp05"]
+[ext_resource type="AudioStream" uid="uid://ywb6e362bll1" path="res://Sounds/Archer/Crossbow Firing Sound.mp3" id="6_wmfcg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Turretplacer" type="CharacterBody2D" groups=["Entity", "Turret"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_d5llc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_5vrdi")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(22, 0)
+
+[node name="Shoot" parent="." instance=ExtResource("4_jev1b")]
+volume_db = -5.0
+sound = Array[AudioStream]([ExtResource("5_ncp05"), ExtResource("6_wmfcg")])

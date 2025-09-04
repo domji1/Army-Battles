@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1vr2ecbxu6gl"
+path="res://.godot/imported/das-war-ein-befehl_6M3MPtl.mp3-8c6526355344158c574f88c669552d18.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/das-war-ein-befehl_6M3MPtl.mp3"
+dest_files=["res://.godot/imported/das-war-ein-befehl_6M3MPtl.mp3-8c6526355344158c574f88c669552d18.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

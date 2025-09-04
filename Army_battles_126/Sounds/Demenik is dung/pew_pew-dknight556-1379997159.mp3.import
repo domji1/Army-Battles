@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://boc5hn636b1v3"
+path="res://.godot/imported/pew_pew-dknight556-1379997159.mp3-a9d91d62a3ea2e6c104a40924551843e.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/pew_pew-dknight556-1379997159.mp3"
+dest_files=["res://.godot/imported/pew_pew-dknight556-1379997159.mp3-a9d91d62a3ea2e6c104a40924551843e.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

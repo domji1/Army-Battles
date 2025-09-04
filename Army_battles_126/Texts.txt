@@ -1,0 +1,34 @@
+cards:
+	sprite is 20 wide 32 high
+	rarities:
+		common grey #8b8b8b
+		uncommon green #1fd600
+		epic purple #b22fff
+		legendary gold #deec00
+
+ideas:
+	maybe add a draft mode? nah doesnt fit well cheerleader would be OP
+
+balancing via statistics:
+	only very small changes and everything from 55-45 % is completly fine 60-40 is ok and rest should be balanced momentarily 24.2 hunter is highest 65 percent thats too high 
+
+unit ideas:
+	volcano
+	split shot high range 2 HP
+	angel
+	thing that charges up for a minute or longer to explode in huge radius clearing the field or something like that
+	something that gets longer like a spike from a unit and hits it for damage
+
+card idea:
+	card bounty unit is created
+
+bugs:
+	export game random card and mysteryegg doesnt work
+
+should create an order in which all units were added. 100th unit should be special or memerable
+
+mahito something like one tap or so
+
+average cost is 5.73 per unit
+
+add more maps: like the ideas instead of map elemnts for all maps

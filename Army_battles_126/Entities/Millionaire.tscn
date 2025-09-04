@@ -1,0 +1,46 @@
+[gd_scene load_steps=9 format=3 uid="uid://dika2boctnnam"]
+
+[ext_resource type="Texture2D" uid="uid://dx7xv3boq5alx" path="res://Sprites/Millionaire.png" id="1_ekmxa"]
+[ext_resource type="Script" path="res://Entities/Millionaire.gd" id="1_phk5g"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_aponw"]
+[ext_resource type="AudioStream" uid="uid://b0lj3bu3y06nh" path="res://Sounds/Hunter/sword-slash-with-a-designed-impact-185434.mp3" id="4_skclp"]
+[ext_resource type="AudioStream" uid="uid://deiiweliyrpua" path="res://Sounds/Hunter/sword-slash-with-metal-shield-impact-185433.mp3" id="5_4sdbo"]
+[ext_resource type="AudioStream" uid="uid://ve82nwj5vaky" path="res://Sounds/Hunter/sword-slash-with-metallic-impact-185435.mp3" id="6_7xr8y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Millionaire" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_phk5g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ekmxa")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Throw" parent="." instance=ExtResource("3_aponw")]
+sound = Array[AudioStream]([ExtResource("4_skclp"), ExtResource("5_4sdbo"), ExtResource("6_7xr8y")])
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(18, 0)

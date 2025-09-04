@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://oichij12b054"]
+
+[ext_resource type="Texture2D" uid="uid://dl333rqtck5lk" path="res://Sprites/Jellyshot.png" id="1_yxf0e"]
+[ext_resource type="Script" path="res://Effects/Jellyeffect.gd" id="2_i128s"]
+
+[node name="Jellyeffect" type="Sprite2D"]
+modulate = Color(1, 1, 1, 0.5)
+z_index = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_yxf0e")
+script = ExtResource("2_i128s")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 15.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

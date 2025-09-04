@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://m6viluxf0j6r"]
+
+[ext_resource type="Texture2D" uid="uid://btib0ce1hxj27" path="res://Sprites/Sniperdude.png" id="1_74dqt"]
+[ext_resource type="Script" path="res://Entities/Sniper.gd" id="1_hsonm"]
+[ext_resource type="Texture2D" uid="uid://bcfmlo6pu3eo1" path="res://Sprites/Sniper.png" id="2_n6jaa"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_ouqla"]
+[ext_resource type="AudioStream" uid="uid://dc4pyrtjpja8" path="res://Sounds/Sniper/gun-shot-1-7069.mp3" id="5_ncdd4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Sniper" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_hsonm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_74dqt")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(28, 0)
+texture = ExtResource("2_n6jaa")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(28, 0)
+
+[node name="Shoot" parent="." instance=ExtResource("4_ouqla")]
+volume_db = -10.0
+sound = Array[AudioStream]([ExtResource("5_ncdd4")])

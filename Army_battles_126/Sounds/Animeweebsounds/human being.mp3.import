@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8ltjyfj5rjfg"
+path="res://.godot/imported/human being.mp3-f155fe9d80463a5a3aa10c1cb8f4e6e8.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Animeweebsounds/human being.mp3"
+dest_files=["res://.godot/imported/human being.mp3-f155fe9d80463a5a3aa10c1cb8f4e6e8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

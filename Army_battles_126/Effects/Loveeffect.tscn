@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bn6mgqnougd1y"]
+
+[ext_resource type="Texture2D" uid="uid://drgwu3y0cycqh" path="res://Sprites/Heart.png" id="1_w6vf7"]
+[ext_resource type="Script" path="res://Effects/Loveeffect.gd" id="2_qghc1"]
+
+[node name="Loveeffect" type="Sprite2D"]
+modulate = Color(1, 0, 1, 1)
+z_index = 1
+rotation = 1.5708
+scale = Vector2(2, 2)
+texture = ExtResource("1_w6vf7")
+script = ExtResource("2_qghc1")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

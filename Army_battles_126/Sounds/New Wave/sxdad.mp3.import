@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c3wy67e2hocng"
+path="res://.godot/imported/sxdad.mp3-f147fad80cc0eb2f595f5e6edf3f0cc6.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/sxdad.mp3"
+dest_files=["res://.godot/imported/sxdad.mp3-f147fad80cc0eb2f595f5e6edf3f0cc6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

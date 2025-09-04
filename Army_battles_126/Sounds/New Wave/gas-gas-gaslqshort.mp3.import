@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cde6kyh4rmwqo"
+path="res://.godot/imported/gas-gas-gaslqshort.mp3-f2d00feb9d9f0a480f989bee75499cf5.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/gas-gas-gaslqshort.mp3"
+dest_files=["res://.godot/imported/gas-gas-gaslqshort.mp3-f2d00feb9d9f0a480f989bee75499cf5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

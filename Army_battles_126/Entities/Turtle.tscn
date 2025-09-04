@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://c6pbkludmdrh8"]
+
+[ext_resource type="Script" path="res://Entities/Turtle.gd" id="1_1jr35"]
+[ext_resource type="Texture2D" uid="uid://bgvjhugfrhfpy" path="res://Sprites/Turtle.png" id="2_xa4yn"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_8oic7"]
+[ext_resource type="AudioStream" uid="uid://83wgvg2hsx45" path="res://Sounds/Turtleattack/karate-chop-6357.mp3" id="4_mlvbp"]
+[ext_resource type="AudioStream" uid="uid://nk4rxyjkt6nt" path="res://Sounds/Turtle/large-monster-roar-195717.mp3" id="5_pcu5s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6got8"]
+size = Vector2(24, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[node name="Turtle" type="CharacterBody2D" groups=["Entity", "turtle"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_1jr35")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_xa4yn")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(22, 0)
+shape = SubResource("RectangleShape2D_6got8")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Slap" parent="." instance=ExtResource("3_8oic7")]
+sound = Array[AudioStream]([ExtResource("4_mlvbp")])
+
+[node name="EnterTheBattleField" parent="." instance=ExtResource("3_8oic7")]
+sound = Array[AudioStream]([ExtResource("5_pcu5s")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")

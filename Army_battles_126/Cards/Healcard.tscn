@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://cx0e32reng78q"]
+
+[ext_resource type="Texture2D" uid="uid://cdufvltwssy7b" path="res://Sprites/Healcard.png" id="1_ifjd6"]
+[ext_resource type="Script" path="res://Cards/Healcard.gd" id="2_rhu5k"]
+[ext_resource type="Texture2D" uid="uid://8uyb7wwf17w1" path="res://Sprites/Heal.png" id="3_crgki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8nho"]
+
+[sub_resource type="Curve" id="Curve_p11np"]
+_data = [Vector2(0, 0.505938), 0.0, 0.0, 0, 0, Vector2(0.24581, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Healcard" type="Sprite2D"]
+scale = Vector2(3, 3)
+texture = ExtResource("1_ifjd6")
+script = ExtResource("2_rhu5k")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+scale = Vector2(1000, 1000)
+shape = SubResource("RectangleShape2D_h8nho")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+visible = false
+show_behind_parent = true
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 0.75
+texture = ExtResource("3_crgki")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 300.0
+scale_amount_curve = SubResource("Curve_p11np")
+
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

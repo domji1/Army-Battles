@@ -1,0 +1,52 @@
+[gd_scene load_steps=12 format=3 uid="uid://d2qvt53hw64l8"]
+
+[ext_resource type="Script" path="res://Entities/Mole.gd" id="1_esmr4"]
+[ext_resource type="Texture2D" uid="uid://bomhafogkl5lp" path="res://Sprites/Mole.png" id="2_v8yev"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_c4qp3"]
+[ext_resource type="Texture2D" uid="uid://bd511oufj7abu" path="res://Sprites/Moledown.png" id="3_qgt0q"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_cwaaq"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_6ddha"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_1ghes"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_jk87e"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_buymt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Mole" type="CharacterBody2D" groups=["Entity", "Mole"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_esmr4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+disabled = true
+
+[node name="Up" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_v8yev")
+
+[node name="Down" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+texture = ExtResource("3_qgt0q")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_c4qp3")]
+sound = Array[AudioStream]([ExtResource("4_cwaaq"), ExtResource("5_6ddha"), ExtResource("6_1ghes"), ExtResource("7_jk87e"), ExtResource("8_buymt")])

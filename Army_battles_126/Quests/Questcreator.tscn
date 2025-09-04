@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckqqjk6oovm8p"]
+
+[ext_resource type="Script" path="res://Quests/Questcreator.gd" id="1_a7o0e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_niu4y"]
+font_size = 64
+
+[sub_resource type="Animation" id="Animation_4txh5"]
+resource_name = "Complete"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-1786, -598), Vector2(-1786, -618), Vector2(-1786, 718)]
+}
+
+[sub_resource type="Animation" id="Animation_7owvq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1786, -598)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y8838"]
+_data = {
+"Complete": SubResource("Animation_4txh5"),
+"RESET": SubResource("Animation_7owvq")
+}
+
+[node name="Questcreator" type="Node2D" groups=["Questcreator"]]
+modulate = Color(1, 1, 1, 0.75)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_a7o0e")
+
+[node name="Label" type="Label" parent="."]
+layout_direction = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1786.0
+offset_top = -598.0
+offset_right = 6170.0
+offset_bottom = -510.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.45, 0.45)
+text = "Get one of your troops to cross the finish line to get +10"
+label_settings = SubResource("LabelSettings_niu4y")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_y8838")
+}
+speed_scale = 0.5
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

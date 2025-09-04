@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bls5ul4x76dwq"]
+
+[ext_resource type="Texture2D" uid="uid://byrrjb1ccvsdt" path="res://Sprites/Coinshot.png" id="1_tdatp"]
+[ext_resource type="Script" path="res://Effects/Plusgold.gd" id="2_3oico"]
+
+[sub_resource type="Curve" id="Curve_51nov"]
+_data = [Vector2(0.00837988, 0.509026), 0.0, 0.0, 0, 0, Vector2(0.497207, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Plusgold" type="CPUParticles2D"]
+emitting = false
+amount = 1
+one_shot = true
+explosiveness = 0.5
+randomness = 1.0
+texture = ExtResource("1_tdatp")
+direction = Vector2(2.08165e-12, -1)
+gravity = Vector2(2.08165e-12, 100)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_curve = SubResource("Curve_51nov")
+script = ExtResource("2_3oico")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

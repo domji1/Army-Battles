@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dxf8eer6xw6nu"
+path="res://.godot/imported/They ask you how you are meme sound.mp3-15669ec1ef8772934f453b3558201e25.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/They ask you how you are meme sound.mp3"
+dest_files=["res://.godot/imported/They ask you how you are meme sound.mp3-15669ec1ef8772934f453b3558201e25.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

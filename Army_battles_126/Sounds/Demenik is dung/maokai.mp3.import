@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://x50qrlrlmcco"
+path="res://.godot/imported/maokai.mp3-3a8a75f23c81cd79ba69ab4b2688a194.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/maokai.mp3"
+dest_files=["res://.godot/imported/maokai.mp3-3a8a75f23c81cd79ba69ab4b2688a194.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

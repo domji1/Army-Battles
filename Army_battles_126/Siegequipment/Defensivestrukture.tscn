@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://chdwaovqp06uc"]
+
+[ext_resource type="Script" path="res://Siegequipment/Defensivestrukture.gd" id="1_vqw7w"]
+[ext_resource type="PackedScene" uid="uid://c6sqtlitrg5tl" path="res://Entities/Archer.tscn" id="3_3hhc7"]
+[ext_resource type="PackedScene" uid="uid://du00s8pbhct5m" path="res://Siegequipment/Blockade.tscn" id="3_nifvv"]
+
+[node name="Defensivestrukture" type="Node2D"]
+script = ExtResource("1_vqw7w")
+
+[node name="Blockade16" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-31, 0)
+
+[node name="Blockade17" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-31, -16)
+
+[node name="Blockade18" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-31, 16)
+
+[node name="Blockade26" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-31, 32)
+
+[node name="Blockade27" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-31, 32)
+
+[node name="Blockade28" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(33, 32)
+
+[node name="Blockade29" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(33, -32)
+
+[node name="Blockade19" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(33, 0)
+
+[node name="Blockade20" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(33, -16)
+
+[node name="Blockade21" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(33, 16)
+
+[node name="Blockade4" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(17, 32)
+
+[node name="Blockade5" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(1, 32)
+
+[node name="Blockade6" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-15, 32)
+
+[node name="Blockade23" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-31, -32)
+
+[node name="Blockade10" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(-15, -32)
+
+[node name="Blockade11" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(1, -32)
+
+[node name="Blockade12" parent="." instance=ExtResource("3_nifvv")]
+position = Vector2(17, -32)
+
+[node name="Archer" parent="." instance=ExtResource("3_3hhc7")]

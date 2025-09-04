@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8mvtbg5j3d0x"
+path="res://.godot/imported/lmfao-everyday-im-shuffling.mp3-19acad3cd4ce1f7ff8e5061b3d33330a.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/lmfao-everyday-im-shuffling.mp3"
+dest_files=["res://.godot/imported/lmfao-everyday-im-shuffling.mp3-19acad3cd4ce1f7ff8e5061b3d33330a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

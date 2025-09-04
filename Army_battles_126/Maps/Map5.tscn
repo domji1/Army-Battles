@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://dbh52u0wyo742"]
+
+[ext_resource type="Texture2D" uid="uid://cf0x5aww2p1dr" path="res://Sprites/Sandbackground.png" id="1_de1qr"]
+[ext_resource type="Script" path="res://Maps/Map5.gd" id="1_vibav"]
+[ext_resource type="Texture2D" uid="uid://cj147d050tf4" path="res://Sprites/Waterbackground.png" id="2_jh4k5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26fki"]
+size = Vector2(9.75, 676)
+
+[node name="Map5" type="Node2D"]
+script = ExtResource("1_vibav")
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_de1qr")
+stretch_mode = 1
+
+[node name="BG2" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 454.0
+offset_top = -6.0
+offset_right = 698.0
+offset_bottom = 653.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jh4k5")
+stretch_mode = 1
+
+[node name="Water" type="Area2D" parent="."]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(576, 330)
+scale = Vector2(-1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Water"]
+scale = Vector2(25, 1)
+shape = SubResource("RectangleShape2D_26fki")

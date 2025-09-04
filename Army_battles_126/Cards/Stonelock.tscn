@@ -1,0 +1,35 @@
+[gd_scene load_steps=10 format=3 uid="uid://c43hepf4bhbkt"]
+
+[ext_resource type="Script" path="res://Cards/Stonelock.gd" id="1_gl1vm"]
+[ext_resource type="Texture2D" uid="uid://15iyljrrvtyw" path="res://Sprites/Stonelock.png" id="2_rkyak"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_k7fs0"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_nk6as"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_dv8e7"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_p8mb3"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_rm1d5"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_3s2f7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[node name="Stonelock" type="CharacterBody2D" groups=["Entity", "Troopeater"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_gl1vm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_rkyak")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_k7fs0")]
+sound = Array[AudioStream]([ExtResource("4_nk6as"), ExtResource("5_dv8e7"), ExtResource("6_p8mb3"), ExtResource("7_rm1d5"), ExtResource("8_3s2f7")])

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dli8fs7g3reqe"
+path="res://.godot/imported/thegaminglemon-wee-sound-effect-free-download.mp3-460584e790773a36b7b91b265099dab1.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/thegaminglemon-wee-sound-effect-free-download.mp3"
+dest_files=["res://.godot/imported/thegaminglemon-wee-sound-effect-free-download.mp3-460584e790773a36b7b91b265099dab1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

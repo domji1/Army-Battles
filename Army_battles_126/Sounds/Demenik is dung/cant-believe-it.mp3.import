@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwpbu3ekks8es"
+path="res://.godot/imported/cant-believe-it.mp3-34eb8b1067a45793bba86841ed2bfc9d.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/cant-believe-it.mp3"
+dest_files=["res://.godot/imported/cant-believe-it.mp3-34eb8b1067a45793bba86841ed2bfc9d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

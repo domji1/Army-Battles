@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://buhookac7pj5r"
+path="res://.godot/imported/tor-cant-hold-us.mp3-9a7182ab1aba29d4dd430aea97a0c2e5.mp3str"
+
+[deps]
+
+source_file="res://Sounds/This is the moment/tor-cant-hold-us.mp3"
+dest_files=["res://.godot/imported/tor-cant-hold-us.mp3-9a7182ab1aba29d4dd430aea97a0c2e5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

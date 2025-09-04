@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://y71it6vof0mx"]
+
+[ext_resource type="Script" path="res://Entities/Discoball.gd" id="1_fah0u"]
+[ext_resource type="Texture2D" uid="uid://xfn42ptf5oh6" path="res://Sprites/Discoball.png" id="2_ajs2x"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_77ifw"]
+[ext_resource type="AudioStream" uid="uid://dc4pyrtjpja8" path="res://Sounds/Sniper/gun-shot-1-7069.mp3" id="5_2ab52"]
+[ext_resource type="PackedScene" uid="uid://oslokwip22kx" path="res://Effects/Discoeffect.tscn" id="5_fyk23"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Discoball" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_fah0u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+z_index = 1
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ajs2x")
+
+[node name="Area2D" type="Area2D" parent="."]
+light_mask = 5
+visibility_layer = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Shoot" parent="." instance=ExtResource("4_77ifw")]
+volume_db = -10.0
+sound = Array[AudioStream]([ExtResource("5_2ab52")])
+
+[node name="Discoeffect" parent="." instance=ExtResource("5_fyk23")]
+self_modulate = Color(1, 1, 1, 0.075)

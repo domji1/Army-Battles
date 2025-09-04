@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0rl1igja32j6"]
+
+[ext_resource type="Texture2D" uid="uid://de1sgpg6eqyoo" path="res://Tiles/Sand.png" id="1_ivl70"]
+[ext_resource type="PackedScene" uid="uid://dw6ep4ptoii1i" path="res://Maps/Mapelements/Centerobelisk.tscn" id="2_gc8ns"]
+
+[node name="Map9" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ivl70")
+stretch_mode = 1
+
+[node name="Centerobelisk" parent="." groups=["Player3"] instance=ExtResource("2_gc8ns")]
+position = Vector2(576, 328)
+
+[node name="Centerobelisk2" parent="." groups=["Player3"] instance=ExtResource("2_gc8ns")]
+position = Vector2(576, 328)
+player = 2

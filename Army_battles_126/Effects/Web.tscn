@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://340jmewaav0g"]
+
+[ext_resource type="Texture2D" uid="uid://bro0th0y4rcxs" path="res://Sprites/Web.png" id="1_volkw"]
+[ext_resource type="Script" path="res://Effects/Web.gd" id="2_8xbs2"]
+
+[node name="Web" type="Sprite2D"]
+modulate = Color(1, 0, 1, 1)
+z_index = 1
+texture = ExtResource("1_volkw")
+script = ExtResource("2_8xbs2")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

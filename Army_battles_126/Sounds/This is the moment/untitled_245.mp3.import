@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dabbin6o13eeo"
+path="res://.godot/imported/untitled_245.mp3-8fbf67dbc3217ef96fe2310ea7169213.mp3str"
+
+[deps]
+
+source_file="res://Sounds/This is the moment/untitled_245.mp3"
+dest_files=["res://.godot/imported/untitled_245.mp3-8fbf67dbc3217ef96fe2310ea7169213.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

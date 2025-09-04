@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://m2i2coglrp4i"
+path="res://.godot/imported/more-passion-more-energy_8XcxpJN.mp3-0dc597b0a364b632e3b9d979fe3a8bcc.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/more-passion-more-energy_8XcxpJN.mp3"
+dest_files=["res://.godot/imported/more-passion-more-energy_8XcxpJN.mp3-0dc597b0a364b632e3b9d979fe3a8bcc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

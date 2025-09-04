@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://qhqjdej0a64r"
+path="res://.godot/imported/linganguliguli-don-pollo.mp3-375a2698a55ab39249cc452f792be346.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/linganguliguli-don-pollo.mp3"
+dest_files=["res://.godot/imported/linganguliguli-don-pollo.mp3-375a2698a55ab39249cc452f792be346.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

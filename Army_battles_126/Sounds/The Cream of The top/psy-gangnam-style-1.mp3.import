@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cuhq133kbrhno"
+path="res://.godot/imported/psy-gangnam-style-1.mp3-1f21d49f9ae52fc19ed8d475f0fc766f.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/psy-gangnam-style-1.mp3"
+dest_files=["res://.godot/imported/psy-gangnam-style-1.mp3-1f21d49f9ae52fc19ed8d475f0fc766f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

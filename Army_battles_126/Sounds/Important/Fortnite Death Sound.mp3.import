@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b48hx6q0i51cl"
+path="res://.godot/imported/Fortnite Death Sound.mp3-426062c721c762625dd087943b4d87aa.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Fortnite Death Sound.mp3"
+dest_files=["res://.godot/imported/Fortnite Death Sound.mp3-426062c721c762625dd087943b4d87aa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

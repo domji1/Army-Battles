@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtoo56y08528c"
+path="res://.godot/imported/Clash Royale Hog Rider.mp3-147cdc6e17dc912a637d8194f6deb38b.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Clash Royale Hog Rider.mp3"
+dest_files=["res://.godot/imported/Clash Royale Hog Rider.mp3-147cdc6e17dc912a637d8194f6deb38b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

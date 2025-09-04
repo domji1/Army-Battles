@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b2ycvydgxr2qf"
+path="res://.godot/imported/spiderman-rizz-w-rizz-song.mp3-8575d29bf3131d6e14d8a1be52628199.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/spiderman-rizz-w-rizz-song.mp3"
+dest_files=["res://.godot/imported/spiderman-rizz-w-rizz-song.mp3-8575d29bf3131d6e14d8a1be52628199.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dk53f0y7n5gcj"
+path="res://.godot/imported/bye-bye-mewing_fMVssQz.mp3-1182be46656f9e5b7019647af162fb3a.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/bye-bye-mewing_fMVssQz.mp3"
+dest_files=["res://.godot/imported/bye-bye-mewing_fMVssQz.mp3-1182be46656f9e5b7019647af162fb3a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

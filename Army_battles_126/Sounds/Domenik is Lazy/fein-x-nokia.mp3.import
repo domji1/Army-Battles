@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dlqv83ge5vu8b"
+path="res://.godot/imported/fein-x-nokia.mp3-df88aadbedc653e1ca1afb0c6a3a9ffd.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Domenik is Lazy/fein-x-nokia.mp3"
+dest_files=["res://.godot/imported/fein-x-nokia.mp3-df88aadbedc653e1ca1afb0c6a3a9ffd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

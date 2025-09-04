@@ -1,0 +1,56 @@
+[gd_scene load_steps=12 format=3 uid="uid://nwi37ah1qcea"]
+
+[ext_resource type="Script" path="res://Entities/Zombie.gd" id="1_6uce5"]
+[ext_resource type="Texture2D" uid="uid://lmuig8rhnbn0" path="res://Sprites/Zombie.png" id="1_v528m"]
+[ext_resource type="Texture2D" uid="uid://bd1sybpgkmshg" path="res://Sprites/Zombiearm.png" id="2_bnae8"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_c8diq"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_amovh"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_rudxe"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_f5dan"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_id6t6"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_fie76"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Zombie" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_6uce5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_v528m")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+z_index = -1
+position = Vector2(14, 12)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bnae8")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sprite2D"]
+z_index = -1
+position = Vector2(14, -12)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bnae8")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+
+[node name="Punch" parent="." instance=ExtResource("3_c8diq")]
+sound = Array[AudioStream]([ExtResource("4_amovh"), ExtResource("5_rudxe"), ExtResource("6_f5dan"), ExtResource("7_id6t6"), ExtResource("8_fie76")])

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://c13qms6drx3e0"]
+
+[ext_resource type="Texture2D" uid="uid://b4jyuedw5up5b" path="res://Sprites/Airstrike.png" id="1_j1nii"]
+[ext_resource type="Script" path="res://Siegequipment/Airstrike.gd" id="1_vbmmc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ulroo"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c10ra"]
+radius = 7042.03
+
+[node name="Airstrike" type="StaticBody2D" groups=["Fortress"]]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_vbmmc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.699653, 0.699653, 0.699653, 1)
+texture = ExtResource("1_j1nii")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_ulroo")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_c10ra")

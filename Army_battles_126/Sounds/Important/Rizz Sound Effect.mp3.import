@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://br12qvf8yd7oa"
+path="res://.godot/imported/Rizz Sound Effect.mp3-4b636609629e45834f7952f2fdca8f08.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Rizz Sound Effect.mp3"
+dest_files=["res://.godot/imported/Rizz Sound Effect.mp3-4b636609629e45834f7952f2fdca8f08.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

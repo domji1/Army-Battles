@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxgdijoll55vl"
+path="res://.godot/imported/2021-04-07-213841761.mp3-061765bf221e4eb2b0d28d5d211ca48d.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/2021-04-07-213841761.mp3"
+dest_files=["res://.godot/imported/2021-04-07-213841761.mp3-061765bf221e4eb2b0d28d5d211ca48d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

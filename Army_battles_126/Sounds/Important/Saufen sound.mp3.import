@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c6ptngb5813pg"
+path="res://.godot/imported/Saufen sound.mp3-c103f5ac8536aa07d02d6b10719df2ee.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Saufen sound.mp3"
+dest_files=["res://.godot/imported/Saufen sound.mp3-c103f5ac8536aa07d02d6b10719df2ee.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

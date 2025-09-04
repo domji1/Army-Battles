@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cxvubx3ljjvqi"
+path="res://.godot/imported/RUMBLING,RUMBLING,ITS COMING RUMBLING,RUMBLING.mp3-7094512464010433e9955423dfde25a3.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Animeweebsounds/RUMBLING,RUMBLING,ITS COMING RUMBLING,RUMBLING.mp3"
+dest_files=["res://.godot/imported/RUMBLING,RUMBLING,ITS COMING RUMBLING,RUMBLING.mp3-7094512464010433e9955423dfde25a3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

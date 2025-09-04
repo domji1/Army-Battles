@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://d0gav5t47dlhd"]
+
+[ext_resource type="Script" path="res://Entities/Robot.gd" id="1_mgjvr"]
+[ext_resource type="Texture2D" uid="uid://b6odia4yn63nc" path="res://Sprites/Robot.png" id="2_63wo8"]
+[ext_resource type="Texture2D" uid="uid://b5xonv3k3imac" path="res://Sprites/Arm.png" id="3_kgau5"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_ad65x"]
+[ext_resource type="AudioStream" uid="uid://c1o27nmnmwd3w" path="res://Sounds/Robot/Mecha Mechanism 01.mp3" id="5_xg3s2"]
+[ext_resource type="AudioStream" uid="uid://dy84sdn8px2y4" path="res://Sounds/Robotpunch/WallShot3.mp3" id="6_1d3lt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Robot" type="CharacterBody2D" groups=["Entity"]]
+modulate = Color(1, 0.5, 0.5, 1)
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_mgjvr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_63wo8")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Arm" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(16, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_kgau5")
+
+[node name="Arm2" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(16, 10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_kgau5")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(50, 0)
+
+[node name="EnterTheBattleField" parent="." instance=ExtResource("4_ad65x")]
+sound = Array[AudioStream]([ExtResource("5_xg3s2")])
+
+[node name="Punch" parent="." instance=ExtResource("4_ad65x")]
+sound = Array[AudioStream]([ExtResource("6_1d3lt")])

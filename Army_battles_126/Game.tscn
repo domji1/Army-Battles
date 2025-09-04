@@ -1,0 +1,653 @@
+[gd_scene load_steps=88 format=3 uid="uid://bnq4dx3mlv86v"]
+
+[ext_resource type="PackedScene" uid="uid://cacdvtyrm3v5o" path="res://Player.tscn" id="1_6fc00"]
+[ext_resource type="Script" path="res://Game.gd" id="1_7uh5a"]
+[ext_resource type="Texture2D" uid="uid://baq53v75cdon8" path="res://Sprites/white.png" id="3_maeq6"]
+[ext_resource type="PackedScene" uid="uid://dgkusvn853gj6" path="res://Botplayer.tscn" id="3_nittl"]
+[ext_resource type="AudioStream" uid="uid://bgh5jby7gysts" path="res://Sounds/Song.mp3" id="4_svivv"]
+[ext_resource type="AudioStream" uid="uid://ddb8lkg124dad" path="res://Sounds/jump-climb-or-damage-sound-f-95942.mp3" id="5_unlwk"]
+[ext_resource type="AudioStream" uid="uid://c3jkem1mv47tc" path="res://Sounds/Important/talahon-mark-forster_IrRCeen.mp3" id="7_8t2ka"]
+[ext_resource type="AudioStream" uid="uid://cqsdfqvum8y8u" path="res://Sounds/The Cream of The top/9convert_f28qQKC.mp3" id="7_q3v1a"]
+[ext_resource type="AudioStream" uid="uid://cqxsg5ne6irog" path="res://Sounds/Important/talahon.mp3" id="8_ko5h5"]
+[ext_resource type="AudioStream" uid="uid://dk53f0y7n5gcj" path="res://Sounds/The Cream of The top/bye-bye-mewing_fMVssQz.mp3" id="9_ao3od"]
+[ext_resource type="AudioStream" uid="uid://bxjuu7u4wei27" path="res://Sounds/The Cream of The top/george-micael-wham-careless-whisper-1.mp3" id="10_0r3rc"]
+[ext_resource type="AudioStream" uid="uid://y2727a6hvm5" path="res://Sounds/Domenikpickedthese/staying-alive.mp3" id="11_knt0a"]
+[ext_resource type="AudioStream" uid="uid://7sp4k2ia5plj" path="res://Sounds/The Cream of The top/french-meme-song (1).mp3" id="11_obd33"]
+[ext_resource type="AudioStream" uid="uid://c8mvtbg5j3d0x" path="res://Sounds/The Cream of The top/lmfao-everyday-im-shuffling.mp3" id="12_4tso4"]
+[ext_resource type="AudioStream" uid="uid://t7egtishim38" path="res://Sounds/Domenikpickedthese/vollig-losgelost_5GLukLJ.mp3" id="12_x7g5f"]
+[ext_resource type="AudioStream" uid="uid://cuhq133kbrhno" path="res://Sounds/The Cream of The top/psy-gangnam-style-1.mp3" id="13_h1g5o"]
+[ext_resource type="AudioStream" uid="uid://8mibbglhcb2b" path="res://Sounds/The Cream of The top/mao-zedong-propaganda-music-red-sun-in-the-sky.mp3" id="14_ccvaw"]
+[ext_resource type="AudioStream" uid="uid://bc55tb0gg2pq1" path="res://Sounds/Music/el-senor-de-la-noche-don-omar.mp3" id="14_u0nc0"]
+[ext_resource type="AudioStream" uid="uid://eryhfxki48ab" path="res://Sounds/Music/europe_-_the_final_countdown_chorus-1.mp3" id="15_0csyf"]
+[ext_resource type="AudioStream" uid="uid://ba23mjoy6wbyr" path="res://Sounds/The Cream of The top/wtf-is-kilometer.mp3" id="16_kyvn7"]
+[ext_resource type="AudioStream" uid="uid://cuqt73exfhoiw" path="res://Sounds/Music/from-the-screen-to-the-ring.mp3" id="16_xla5w"]
+[ext_resource type="AudioStream" uid="uid://e0vopewp8mf7" path="res://Sounds/The Cream of The top/chipi-chipi-chapa-chapa.mp3" id="17_bvykf"]
+[ext_resource type="AudioStream" uid="uid://b8uthdjuio4m1" path="res://Sounds/Music/mexican_hat_dance.mp3" id="19_roqfx"]
+[ext_resource type="AudioStream" uid="uid://b00g5gwrtbs82" path="res://Sounds/Music/pick-up-the-phone-baby-freakbob.mp3" id="20_fwhyp"]
+[ext_resource type="AudioStream" uid="uid://cj173r5euhjei" path="res://Sounds/Music/right-foot-creep.mp3" id="21_vsjpv"]
+[ext_resource type="AudioStream" uid="uid://djvt33m8cryo0" path="res://Sounds/Music/round-2-fight-mortal-kombat-sound-effect.mp3" id="22_ovcv7"]
+[ext_resource type="AudioStream" uid="uid://dy06x4n0qaps6" path="res://Sounds/Music/super-idol.mp3" id="24_liycv"]
+[ext_resource type="AudioStream" uid="uid://dhg6wafe280bb" path="res://Sounds/Music/video0-online-audio-converter_L0R7wUM.mp3" id="25_n1hfl"]
+[ext_resource type="AudioStream" uid="uid://buqwkoarn5ylf" path="res://Sounds/Music/vikinghorn.mp3" id="26_barw1"]
+[ext_resource type="AudioStream" uid="uid://bkuwcpfqchtsu" path="res://Sounds/Music/yt1s_NSjFWNC.mp3" id="27_v3djp"]
+[ext_resource type="AudioStream" uid="uid://cm4bbvgbwpavj" path="res://Sounds/Music/gangstasparadise.mp3" id="29_u7ppt"]
+[ext_resource type="AudioStream" uid="uid://b21b8u805jbna" path="res://Sounds/Music/gomme_mode.mp3" id="30_27216"]
+[ext_resource type="AudioStream" uid="uid://1e475csplpws" path="res://Sounds/Music/bizeps.mp3" id="31_nn0p2"]
+[ext_resource type="AudioStream" uid="uid://cepsyriouqydp" path="res://Sounds/Music/jjba-pillar-men2.mp3" id="32_3i501"]
+[ext_resource type="AudioStream" uid="uid://crgr1cle1d7mc" path="res://Sounds/The Cream of The top/pirates-of-the-caribbean-theme-song.mp3" id="33_imh0n"]
+[ext_resource type="AudioStream" uid="uid://ctqcksdaa8o6w" path="res://Sounds/Music/kirby-dream-land-theme-song-0s-12s-3cs93cdmv_e-961-online-audio-converter.mp3" id="33_ymvb2"]
+[ext_resource type="AudioStream" uid="uid://cfbrwuxtibfki" path="res://Sounds/Newseasonofsounds/mask-off-future-flute-cover-audiotrimmer.mp3" id="34_177lx"]
+[ext_resource type="AudioStream" uid="uid://ca84mmfvpcio2" path="res://Sounds/Newseasonofsounds/undertale-megalovania-mp3cut.mp3" id="35_7u2er"]
+[ext_resource type="AudioStream" uid="uid://cxcj5xxe57ufc" path="res://Sounds/Newseasonofsounds/untitled_479.mp3" id="36_27hms"]
+[ext_resource type="AudioStream" uid="uid://cu80w7xo4i4sx" path="res://Sounds/Music/Schwarzer Toyota.mp3" id="37_x85pp"]
+[ext_resource type="AudioStream" uid="uid://cyjr1sauw10f7" path="res://Sounds/Undadawater/Bastighg.mp3" id="39_33d5s"]
+[ext_resource type="AudioStream" uid="uid://r88itugm7omn" path="res://Sounds/gold-scar-song (1).mp3" id="40_grnht"]
+[ext_resource type="AudioStream" uid="uid://bfyalb83pk55k" path="res://Sounds/This is the moment/bastighg-zick-zack-v3.mp3" id="41_73fb7"]
+[ext_resource type="AudioStream" uid="uid://reuy0866hdwt" path="res://Sounds/This is the moment/bastighg-zick-zack-v4.mp3" id="42_vagmy"]
+[ext_resource type="AudioStream" uid="uid://c2cco2rxt4vmu" path="res://Sounds/This is the moment/bling-bling-twenty4tim.mp3" id="43_fmjde"]
+[ext_resource type="AudioStream" uid="uid://kccfnwr78q2b" path="res://Sounds/This is the moment/crabby-rave.mp3" id="44_paded"]
+[ext_resource type="AudioStream" uid="uid://cyv3pcxtthuyq" path="res://Sounds/This is the moment/Die Tasse Kaffee (1).mp3" id="45_hkgw4"]
+[ext_resource type="AudioStream" uid="uid://b11xu4uk204nr" path="res://Sounds/No/british-rap.mp3" id="45_kb4j8"]
+[ext_resource type="AudioStream" uid="uid://cf8bbx255pmu3" path="res://Sounds/No/human being.mp3" id="46_61ef2"]
+[ext_resource type="Texture2D" uid="uid://cil7f1t85ftd6" path="res://Sprites/Blankcard.png" id="46_cel5v"]
+[ext_resource type="AudioStream" uid="uid://40mwdik6yotn" path="res://Sounds/This is the moment/Saufen Full.mp3" id="46_q0l3s"]
+[ext_resource type="AudioStream" uid="uid://cq24h2s0ubupc" path="res://Sounds/No/mustarddd.mp3" id="47_00bnw"]
+[ext_resource type="AudioStream" uid="uid://buhookac7pj5r" path="res://Sounds/This is the moment/tor-cant-hold-us.mp3" id="47_7v3yv"]
+[ext_resource type="AudioStream" uid="uid://dwcdrxkdlhqsg" path="res://Sounds/This is the moment/twentytwo2222222_Ysqq9x0.mp3" id="48_d4tnk"]
+[ext_resource type="AudioStream" uid="uid://dlq35nkcr7opn" path="res://Sounds/No/Geburtstagskerzen.mp3" id="48_ho82m"]
+[ext_resource type="AudioStream" uid="uid://c1vh1reqdc8ka" path="res://Sounds/No/Handy Verbot.mp3" id="50_8cbci"]
+[ext_resource type="AudioStream" uid="uid://dabbin6o13eeo" path="res://Sounds/This is the moment/untitled_245.mp3" id="50_ad336"]
+[ext_resource type="AudioStream" uid="uid://hed44pxbxq2k" path="res://Sounds/No/drake-embarrassing_Ts9wkE9.mp3" id="51_ichvf"]
+[ext_resource type="PackedScene" uid="uid://b4xhriwl25n2i" path="res://Sounds/MusicPlayer.tscn" id="56_erugv"]
+[ext_resource type="AudioStream" uid="uid://djxje18nl1455" path="res://Sounds/Important/hold-up-tiktok.mp3" id="57_a3ah4"]
+[ext_resource type="AudioStream" uid="uid://cwb50tdow0ncm" path="res://Sounds/Dumbass/Alkohol ich liebe dich.mp3" id="58_o3a1j"]
+[ext_resource type="AudioStream" uid="uid://dk07kgosfosh5" path="res://Sounds/tactical-nuke.mp3" id="59_mui7t"]
+[ext_resource type="AudioStream" uid="uid://02l2hex0127v" path="res://Sounds/Weeeeeeeeeeeeee.mp3" id="60_dlyof"]
+[ext_resource type="AudioStream" uid="uid://c4kdda3wme815" path="res://Sounds/New Wave/chicken-banana.mp3" id="60_vyp6a"]
+[ext_resource type="AudioStream" uid="uid://78kicjqf6gu0" path="res://Sounds/New Wave/chicken-jockey.mp3" id="61_t03e8"]
+[ext_resource type="AudioStream" uid="uid://m2i2coglrp4i" path="res://Sounds/New Wave/more-passion-more-energy_8XcxpJN.mp3" id="62_5svri"]
+[ext_resource type="AudioStream" uid="uid://dwyqxbwki8xli" path="res://Sounds/New Wave/rey_leon.mp3" id="63_crauh"]
+[ext_resource type="AudioStream" uid="uid://dc730ru264e8g" path="res://Sounds/New Wave/russian-hardbass-energy-p2.mp3" id="64_x8kqb"]
+[ext_resource type="AudioStream" uid="uid://bf58r62x4j0nq" path="res://Sounds/New Wave/steves-lava-chicken.mp3" id="65_2f3nr"]
+[ext_resource type="AudioStream" uid="uid://bqgd5k3m077vd" path="res://Sounds/New Wave/vodka-nanana.mp3" id="66_40uag"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nwdet"]
+size = Vector2(593, 1997)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gw5nl"]
+size = Vector2(472, 2069)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b065u"]
+size = Vector2(69, 1238.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4da3"]
+size = Vector2(20, 663)
+
+[sub_resource type="Environment" id="Environment_di3wt"]
+background_mode = 3
+background_canvas_max_layer = 11
+glow_enabled = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wycje"]
+size = Vector2(264.039, 676)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_27g42"]
+size = Vector2(275.297, 676)
+
+[sub_resource type="Animation" id="Animation_b03q6"]
+resource_name = "Bluewin"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathScreen/AnimationPlayer/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(36.5, 20.75)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathScreen/AnimationPlayer/Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0.306, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathScreen/AnimationPlayer/Label:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["BLUE WON"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathScreen/AnimationPlayer/Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DeathScreen/AnimationPlayer/Label:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(76, 23)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DeathScreen/AnimationPlayer/Restart:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.6, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ps1ps"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathScreen/AnimationPlayer/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(36.5, 20.75)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathScreen/AnimationPlayer/Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathScreen/AnimationPlayer/Label:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathScreen/AnimationPlayer/Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DeathScreen/AnimationPlayer/Label:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.08165e-12, 2.08165e-12)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DeathScreen/AnimationPlayer/Restart:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wkrga"]
+resource_name = "Redwin"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathScreen/AnimationPlayer/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(36.5, 20.75)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathScreen/AnimationPlayer/Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.304335, 0, 1.18894e-08, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathScreen/AnimationPlayer/Label:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["RED WON"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathScreen/AnimationPlayer/Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DeathScreen/AnimationPlayer/Label:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(76, 23)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DeathScreen/AnimationPlayer/Restart:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.6, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_08eqm"]
+_data = {
+"Bluewin": SubResource("Animation_b03q6"),
+"RESET": SubResource("Animation_ps1ps"),
+"Redwin": SubResource("Animation_wkrga")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_ff768"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_fjwxb"]
+font_size = 32
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_dht2y"]
+shuffle = true
+stream_count = 52
+stream_0 = ExtResource("4_svivv")
+stream_1 = ExtResource("7_8t2ka")
+stream_2 = ExtResource("8_ko5h5")
+stream_3 = ExtResource("11_obd33")
+stream_4 = ExtResource("12_4tso4")
+stream_5 = ExtResource("13_h1g5o")
+stream_6 = ExtResource("14_ccvaw")
+stream_7 = ExtResource("16_kyvn7")
+stream_8 = ExtResource("17_bvykf")
+stream_9 = ExtResource("7_q3v1a")
+stream_10 = ExtResource("9_ao3od")
+stream_11 = ExtResource("10_0r3rc")
+stream_12 = ExtResource("11_knt0a")
+stream_13 = ExtResource("12_x7g5f")
+stream_14 = ExtResource("14_u0nc0")
+stream_15 = ExtResource("15_0csyf")
+stream_16 = ExtResource("16_xla5w")
+stream_17 = ExtResource("19_roqfx")
+stream_18 = ExtResource("20_fwhyp")
+stream_19 = ExtResource("21_vsjpv")
+stream_20 = ExtResource("22_ovcv7")
+stream_21 = ExtResource("24_liycv")
+stream_22 = ExtResource("25_n1hfl")
+stream_23 = ExtResource("26_barw1")
+stream_24 = ExtResource("27_v3djp")
+stream_25 = ExtResource("29_u7ppt")
+stream_26 = ExtResource("30_27216")
+stream_27 = ExtResource("31_nn0p2")
+stream_28 = ExtResource("32_3i501")
+stream_29 = ExtResource("33_ymvb2")
+stream_30 = ExtResource("33_imh0n")
+stream_31 = ExtResource("34_177lx")
+stream_32 = ExtResource("35_7u2er")
+stream_33 = ExtResource("36_27hms")
+stream_34 = ExtResource("37_x85pp")
+stream_35 = ExtResource("39_33d5s")
+stream_36 = ExtResource("40_grnht")
+stream_37 = ExtResource("41_73fb7")
+stream_38 = ExtResource("42_vagmy")
+stream_39 = ExtResource("43_fmjde")
+stream_40 = ExtResource("44_paded")
+stream_41 = ExtResource("45_hkgw4")
+stream_42 = ExtResource("46_q0l3s")
+stream_43 = ExtResource("47_7v3yv")
+stream_44 = ExtResource("48_d4tnk")
+stream_45 = ExtResource("50_ad336")
+stream_46 = ExtResource("45_kb4j8")
+stream_47 = ExtResource("46_61ef2")
+stream_48 = ExtResource("47_00bnw")
+stream_49 = ExtResource("48_ho82m")
+stream_50 = ExtResource("50_8cbci")
+stream_51 = ExtResource("51_ichvf")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsgu8"]
+size = Vector2(2004, 1503)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nrwyk"]
+size = Vector2(2078, 273.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_eyyw5"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_7uh5a")
+
+[node name="Edge" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Edge"]
+position = Vector2(1448.5, 296.5)
+shape = SubResource("RectangleShape2D_nwdet")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Edge"]
+position = Vector2(-236, 334.5)
+shape = SubResource("RectangleShape2D_gw5nl")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Edge"]
+position = Vector2(568, -34)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_b065u")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Edge"]
+position = Vector2(593, 682)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_b065u")
+
+[node name="Centerborder" type="StaticBody2D" parent="."]
+position = Vector2(576, 330)
+scale = Vector2(0.8, 1)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Centerborder"]
+scale = Vector2(30, 1)
+shape = SubResource("RectangleShape2D_u4da3")
+
+[node name="ColorRect" type="ColorRect" parent="Centerborder"]
+self_modulate = Color(1, 1, 1, 0.5)
+offset_left = -300.0
+offset_top = -330.0
+offset_right = -295.0
+offset_bottom = 320.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="Centerborder"]
+self_modulate = Color(1, 1, 1, 0.5)
+offset_left = 295.0
+offset_top = -332.0
+offset_right = 300.0
+offset_bottom = 318.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_di3wt")
+
+[node name="Leftgoal" type="Area2D" parent="." groups=["Leftgoal"]]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(576, 330)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Leftgoal"]
+position = Vector2(-704.02, -2)
+shape = SubResource("RectangleShape2D_wycje")
+
+[node name="Sprite2D" type="Sprite2D" parent="Leftgoal"]
+position = Vector2(-575, -16)
+scale = Vector2(0.1875, 22.75)
+texture = ExtResource("3_maeq6")
+
+[node name="Rightgoal" type="Area2D" parent="." groups=["Rightgoal"]]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(576, 330)
+scale = Vector2(-1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rightgoal"]
+position = Vector2(-709.648, -2)
+shape = SubResource("RectangleShape2D_27g42")
+
+[node name="Sprite2D" type="Sprite2D" parent="Rightgoal"]
+position = Vector2(-575, -16)
+scale = Vector2(0.1875, 22.75)
+texture = ExtResource("3_maeq6")
+
+[node name="DeathScreen" type="CanvasLayer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DeathScreen"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_08eqm")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="DeathScreen/AnimationPlayer"]
+modulate = Color(0, 0, 0, 0)
+z_index = 4096
+position = Vector2(577, 324)
+scale = Vector2(36.5, 20.75)
+texture = ExtResource("3_maeq6")
+
+[node name="Label" type="Label" parent="DeathScreen/AnimationPlayer"]
+modulate = Color(1, 1, 1, 0)
+z_index = 4096
+offset_left = 196.0
+offset_top = 200.0
+offset_right = 197.0
+offset_bottom = 288.0
+scale = Vector2(2.5, 2.5)
+label_settings = SubResource("LabelSettings_ff768")
+horizontal_alignment = 1
+
+[node name="Restart" type="Label" parent="DeathScreen/AnimationPlayer"]
+modulate = Color(1, 1, 1, 0)
+z_index = 4096
+offset_left = 178.0
+offset_top = 363.0
+offset_right = 532.0
+offset_bottom = 437.0
+scale = Vector2(2.5, 2.5)
+text = "Press ENTER to restart"
+label_settings = SubResource("LabelSettings_fjwxb")
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamPlaylist_dht2y")
+volume_db = 3.0
+
+[node name="MusicPlayer" parent="." instance=ExtResource("56_erugv")]
+volume_db = 3.0
+sounds = Array[AudioStream]([ExtResource("7_8t2ka"), ExtResource("8_ko5h5"), ExtResource("4_svivv"), ExtResource("11_obd33"), ExtResource("12_4tso4"), ExtResource("13_h1g5o"), ExtResource("14_ccvaw"), ExtResource("16_kyvn7"), ExtResource("17_bvykf"), ExtResource("7_q3v1a"), ExtResource("9_ao3od"), ExtResource("10_0r3rc"), ExtResource("11_knt0a"), ExtResource("12_x7g5f"), ExtResource("14_u0nc0"), ExtResource("15_0csyf"), ExtResource("16_xla5w"), ExtResource("19_roqfx"), ExtResource("21_vsjpv"), ExtResource("22_ovcv7"), ExtResource("20_fwhyp"), ExtResource("24_liycv"), ExtResource("25_n1hfl"), ExtResource("26_barw1"), ExtResource("27_v3djp"), ExtResource("29_u7ppt"), ExtResource("30_27216"), ExtResource("31_nn0p2"), ExtResource("32_3i501"), ExtResource("33_ymvb2"), ExtResource("33_imh0n"), ExtResource("34_177lx"), ExtResource("35_7u2er"), ExtResource("36_27hms"), ExtResource("37_x85pp"), ExtResource("39_33d5s"), ExtResource("40_grnht"), ExtResource("41_73fb7"), ExtResource("42_vagmy"), ExtResource("43_fmjde"), ExtResource("44_paded"), ExtResource("45_hkgw4"), ExtResource("46_q0l3s"), ExtResource("47_7v3yv"), ExtResource("57_a3ah4"), ExtResource("48_d4tnk"), ExtResource("50_ad336"), ExtResource("46_61ef2"), ExtResource("47_00bnw"), ExtResource("45_kb4j8"), ExtResource("51_ichvf"), ExtResource("50_8cbci"), ExtResource("48_ho82m"), ExtResource("58_o3a1j"), ExtResource("59_mui7t"), ExtResource("60_dlyof"), ExtResource("60_vyp6a"), ExtResource("61_t03e8"), ExtResource("62_5svri"), ExtResource("63_crauh"), ExtResource("64_x8kqb"), ExtResource("65_2f3nr"), ExtResource("66_40uag")])
+
+[node name="loselife" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_unlwk")
+max_polyphony = 20
+
+[node name="Questspawn" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+autostart = true
+
+[node name="Event" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Timetonormaltime" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[node name="Timeslowfix" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Timeslowfix"]
+visible = false
+position = Vector2(596, 318)
+shape = SubResource("RectangleShape2D_qsgu8")
+
+[node name="Timeeffect" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.5, 0, 0.5, 0.25)
+z_index = 4000
+position = Vector2(579, 330)
+scale = Vector2(61.7812, 32)
+texture = ExtResource("3_maeq6")
+
+[node name="outofmap" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="outofmap"]
+position = Vector2(599, -142)
+shape = SubResource("RectangleShape2D_nrwyk")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="outofmap"]
+position = Vector2(599, 790)
+shape = SubResource("RectangleShape2D_nrwyk")
+
+[node name="Antirage" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="P1card" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+z_index = -1
+position = Vector2(169, 53)
+scale = Vector2(3, 3)
+texture = ExtResource("46_cel5v")
+
+[node name="P2card" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+z_index = -1
+position = Vector2(983, 53)
+scale = Vector2(3, 3)
+texture = ExtResource("46_cel5v")
+
+[node name="Nextcard" type="Timer" parent="."]
+wait_time = 70.0
+autostart = true
+
+[node name="Nextcardin" type="Label" parent="."]
+z_index = 2
+offset_left = 346.5
+offset_top = 620.0
+offset_right = 805.5
+offset_bottom = 643.0
+text = "Next Card in 60"
+label_settings = SubResource("LabelSettings_eyyw5")
+horizontal_alignment = 1
+
+[node name="GameOverTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(581, 1306)
+
+[node name="Player" parent="." instance=ExtResource("1_6fc00")]
+position = Vector2(152, 328)
+
+[node name="Botplayer" parent="." instance=ExtResource("3_nittl")]
+position = Vector2(988, 328)
+player = 2
+
+[node name="Debug" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.787)
+offset_left = 5.0
+offset_top = 635.0
+offset_right = 55.0
+offset_bottom = 658.0
+scale = Vector2(0.5, 0.5)
+text = "60 FPS"
+
+[node name="Scale" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.787)
+offset_left = 130.0
+offset_top = 635.0
+offset_right = 192.0
+offset_bottom = 658.0
+scale = Vector2(0.5, 0.5)
+text = "1x Scale"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = 0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Leftgoal" to="." method="_on_leftgoal_area_entered"]
+[connection signal="body_entered" from="Leftgoal" to="." method="_on_leftgoal_body_entered"]
+[connection signal="area_entered" from="Rightgoal" to="." method="_on_rightgoal_area_entered"]
+[connection signal="body_entered" from="Rightgoal" to="." method="_on_rightgoal_body_entered"]
+[connection signal="timeout" from="Questspawn" to="." method="_on_questspawn_timeout"]
+[connection signal="timeout" from="Event" to="." method="_on_event_timeout"]
+[connection signal="timeout" from="Timetonormaltime" to="." method="_on_timetonormaltime_timeout"]
+[connection signal="area_entered" from="Timeslowfix" to="." method="_on_timeslowfix_area_entered"]
+[connection signal="body_entered" from="outofmap" to="." method="_on_outofmap_body_entered"]
+[connection signal="timeout" from="Nextcard" to="." method="_on_nextcard_timeout"]

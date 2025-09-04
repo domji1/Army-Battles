@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvowit5yj32dv"]
+
+[ext_resource type="Texture2D" uid="uid://c3xuhxpuhprk8" path="res://Sprites/Goldgenerator.png" id="1_ccgw8"]
+[ext_resource type="Script" path="res://Entities/Goldgenerator.gd" id="1_hosea"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[node name="Goldgenerator" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_hosea")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ccgw8")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_irbf3")
+
+[connection signal="timeout" from="Attack" to="." method="_on_attack_timeout"]

@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://dasbojp7klymy"]
+
+[ext_resource type="Script" path="res://Entities/Shieldorb.gd" id="1_7e2yx"]
+[ext_resource type="Texture2D" uid="uid://chceko6hyc6n0" path="res://Sprites/Shieldorb.png" id="1_sbijc"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_y2do2"]
+[ext_resource type="AudioStream" uid="uid://bagbl1nb55ln2" path="res://Sounds/Shieldorbbrakes/tv-shut-down-185446.mp3" id="4_ajq2s"]
+[ext_resource type="Script" path="res://Entities/Shieldcircle.gd" id="5_6a7s6"]
+[ext_resource type="AudioStream" uid="uid://bkkvklnpc60sa" path="res://Sounds/Shieldorbreplenish/boost-100537.mp3" id="5_xu3wn"]
+[ext_resource type="Texture2D" uid="uid://dvnod6qm8bls2" path="res://Sprites/Shieldcircle.png" id="6_avjqn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o7154"]
+radius = 98.1835
+
+[node name="Shieldorb" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_7e2yx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_sbijc")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Shieldbrakes" parent="." instance=ExtResource("3_y2do2")]
+volume_db = -5.0
+sound = Array[AudioStream]([ExtResource("4_ajq2s")])
+
+[node name="Shieldup" parent="." instance=ExtResource("3_y2do2")]
+volume_db = -5.0
+sound = Array[AudioStream]([ExtResource("5_xu3wn")])
+
+[node name="Shieldcircle" type="CharacterBody2D" parent="."]
+z_index = -1
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_6a7s6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shieldcircle"]
+shape = SubResource("CircleShape2D_o7154")
+
+[node name="Spawn" type="Timer" parent="Shieldcircle"]
+
+[node name="Attack" type="Timer" parent="Shieldcircle"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Shieldcircle"]
+self_modulate = Color(1, 1, 1, 0.5)
+scale = Vector2(6, 6)
+texture = ExtResource("6_avjqn")
+
+[connection signal="timeout" from="Attack" to="." method="_on_attack_timeout"]

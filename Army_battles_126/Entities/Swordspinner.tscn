@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://bqmplfg5vd2gv"]
+
+[ext_resource type="Script" path="res://Entities/Swordspinner.gd" id="1_akl4y"]
+[ext_resource type="Texture2D" uid="uid://pdjkj3jx6j3n" path="res://Sprites/Swordspinner.png" id="1_snk65"]
+[ext_resource type="Texture2D" uid="uid://bx3dejxgek1ih" path="res://Sprites/Sword.png" id="8_nuvr5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83l8t"]
+size = Vector2(64, 20)
+
+[node name="Swordspinner" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_akl4y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_snk65")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Sword" type="Node2D" parent="."]
+scale = Vector2(2, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sword"]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(40, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("8_nuvr5")
+
+[node name="Area2D" type="Area2D" parent="Sword"]
+position = Vector2(-8, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/Area2D"]
+position = Vector2(48, 0)
+shape = SubResource("RectangleShape2D_83l8t")
+
+[connection signal="body_entered" from="Sword/Area2D" to="." method="_on_area_2d_body_entered"]

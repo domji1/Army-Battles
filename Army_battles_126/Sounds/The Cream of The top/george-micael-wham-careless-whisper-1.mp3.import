@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxjuu7u4wei27"
+path="res://.godot/imported/george-micael-wham-careless-whisper-1.mp3-834d2d6949dba22bc25a6e2aab0b239e.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/george-micael-wham-careless-whisper-1.mp3"
+dest_files=["res://.godot/imported/george-micael-wham-careless-whisper-1.mp3-834d2d6949dba22bc25a6e2aab0b239e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

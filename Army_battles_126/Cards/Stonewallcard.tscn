@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://l01rkwg0a582"]
+
+[ext_resource type="Texture2D" uid="uid://daf7yp4vi4vpk" path="res://Sprites/Stonewallcard.png" id="1_xfygl"]
+[ext_resource type="Script" path="res://Cards/Stonewallcard.gd" id="2_ms1ie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8nho"]
+
+[node name="Stonewallcard" type="Sprite2D"]
+scale = Vector2(3, 3)
+texture = ExtResource("1_xfygl")
+script = ExtResource("2_ms1ie")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+scale = Vector2(1000, 1000)
+shape = SubResource("RectangleShape2D_h8nho")

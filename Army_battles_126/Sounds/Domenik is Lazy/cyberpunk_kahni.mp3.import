@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b48vgyo4mvrtf"
+path="res://.godot/imported/cyberpunk_kahni.mp3-f521eb6dc150e115868420d46fe3548c.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Domenik is Lazy/cyberpunk_kahni.mp3"
+dest_files=["res://.godot/imported/cyberpunk_kahni.mp3-f521eb6dc150e115868420d46fe3548c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

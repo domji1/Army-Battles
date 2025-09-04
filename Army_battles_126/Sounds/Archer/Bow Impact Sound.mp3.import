@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dphh4mpn0xlar"
+path="res://.godot/imported/Bow Impact Sound.mp3-08b5d9cb968a7b2b2042bcda12dbb4a3.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Archer/Bow Impact Sound.mp3"
+dest_files=["res://.godot/imported/Bow Impact Sound.mp3-08b5d9cb968a7b2b2042bcda12dbb4a3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

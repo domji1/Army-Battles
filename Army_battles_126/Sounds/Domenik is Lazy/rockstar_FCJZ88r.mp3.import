@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://hd3u7t4wk00i"
+path="res://.godot/imported/rockstar_FCJZ88r.mp3-9875e7dc1dbe6e635c27bab95208082d.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Domenik is Lazy/rockstar_FCJZ88r.mp3"
+dest_files=["res://.godot/imported/rockstar_FCJZ88r.mp3-9875e7dc1dbe6e635c27bab95208082d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

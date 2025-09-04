@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://du6obc0tsvsfk"]
+
+[ext_resource type="Texture2D" uid="uid://dvx38th17fr48" path="res://Sprites/Damnationcard.png" id="1_g333o"]
+[ext_resource type="Script" path="res://Cards/Damnationcard.gd" id="2_rm1on"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8nho"]
+
+[sub_resource type="Curve" id="Curve_p11np"]
+_data = [Vector2(0, 0.505938), 0.0, 0.0, 0, 0, Vector2(0.24581, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Damnationcard" type="Sprite2D"]
+scale = Vector2(3, 3)
+texture = ExtResource("1_g333o")
+script = ExtResource("2_rm1on")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+scale = Vector2(1000, 1000)
+shape = SubResource("RectangleShape2D_h8nho")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+show_behind_parent = true
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 0.75
+texture = ExtResource("1_g333o")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 300.0
+initial_velocity_max = 350.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_p11np")
+
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqe3yo518eup3"
+path="res://.godot/imported/yeah-this-is-big-brain-time-clip.mp3-757e2d4394467c15abe8a25c36820185.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/yeah-this-is-big-brain-time-clip.mp3"
+dest_files=["res://.godot/imported/yeah-this-is-big-brain-time-clip.mp3-757e2d4394467c15abe8a25c36820185.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

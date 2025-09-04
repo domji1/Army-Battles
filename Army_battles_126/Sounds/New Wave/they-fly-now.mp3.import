@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://p6net4tys1ei"
+path="res://.godot/imported/they-fly-now.mp3-5091c7b9e50de622274914ecb541412d.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/they-fly-now.mp3"
+dest_files=["res://.godot/imported/they-fly-now.mp3-5091c7b9e50de622274914ecb541412d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

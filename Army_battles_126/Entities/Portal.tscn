@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3 uid="uid://gec6rf37h5mi"]
+
+[ext_resource type="Texture2D" uid="uid://mwq26pdyer4n" path="res://Sprites/Portal.png" id="1_4psyg"]
+[ext_resource type="Script" path="res://Entities/Portal.gd" id="1_s0nb0"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_m6lk7"]
+[ext_resource type="AudioStream" uid="uid://dc4pyrtjpja8" path="res://Sounds/Sniper/gun-shot-1-7069.mp3" id="4_adyuq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="Curve" id="Curve_bktqv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.50838, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Portal" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_s0nb0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+z_index = 1
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4psyg")
+
+[node name="Area2D" type="Area2D" parent="."]
+light_mask = 5
+visibility_layer = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Shoot" parent="." instance=ExtResource("3_m6lk7")]
+volume_db = -10.0
+sound = Array[AudioStream]([ExtResource("4_adyuq")])
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(42, 0)
+scale = Vector2(4, 4)
+amount = 150
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 5.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+orbit_velocity_min = 0.5
+orbit_velocity_max = 0.5
+scale_amount_curve = SubResource("Curve_bktqv")

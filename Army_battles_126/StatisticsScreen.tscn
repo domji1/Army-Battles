@@ -1,0 +1,414 @@
+[gd_scene load_steps=11 format=3 uid="uid://wg3n1u4mn5w2"]
+
+[ext_resource type="Script" path="res://StatisticsScreen.gd" id="1_5vjcx"]
+[ext_resource type="Texture2D" uid="uid://eoyww72y2p65" path="res://Sprites/Minion.png" id="2_6ef6v"]
+[ext_resource type="Script" path="res://Satistics/StatisticsMoreInfo.gd" id="2_mmusr"]
+[ext_resource type="Script" path="res://Satistics/StreakGraph.gd" id="3_dpoww"]
+[ext_resource type="PackedScene" uid="uid://ds2i85b5862pb" path="res://Satistics/Graph.tscn" id="4_ty1uy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ksgyu"]
+bg_color = Color(0.223529, 0.223529, 0.223529, 0.94902)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qgwp2"]
+font_size = 64
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_18hgf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v8xrh"]
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2xhbv"]
+bg_color = Color(0.166, 0.166, 0.166, 0.989)
+
+[node name="StatisticsScreen" type="Panel"]
+process_mode = 3
+z_index = 4096
+custom_minimum_size = Vector2(1152, 648)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ksgyu")
+script = ExtResource("1_5vjcx")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "NESTOSTAT ™       "
+label_settings = SubResource("LabelSettings_qgwp2")
+
+[node name="VSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Units" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Units"
+label_settings = SubResource("LabelSettings_v8xrh")
+
+[node name="Hide" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "-"
+
+[node name="Search" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+focus_mode = 1
+placeholder_text = "Search"
+
+[node name="Sort" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Rounds" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="ShowRound" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/Rounds"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+focus_mode = 0
+text = "+"
+
+[node name="RoundsSlider" type="HSlider" parent="MarginContainer/ScrollContainer/VBoxContainer/Rounds"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Max" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Rounds"]
+layout_mode = 2
+text = "100"
+
+[node name="Date" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Rounds"]
+layout_mode = 2
+
+[node name="RoundInspect" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="UnitWins" type="GridContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+columns = 9
+
+[node name="Name" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+focus_mode = 0
+text = "Name"
+
+[node name="Rate" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Win Rate"
+
+[node name="Score" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+focus_mode = 0
+text = "Score"
+
+[node name="Wins" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+focus_mode = 0
+text = "Wins"
+
+[node name="Losses" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+focus_mode = 0
+text = "Losses"
+
+[node name="Rounds" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+focus_mode = 0
+text = "Rounds"
+
+[node name="Price" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+focus_mode = 0
+text = "Price"
+
+[node name="More" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+text = "More"
+
+[node name="Trend" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/UnitWins"]
+layout_mode = 2
+
+[node name="VSeparator2" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="TimePlayed" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/TimePlayed"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/TimePlayed/VBoxContainer"]
+layout_mode = 2
+text = "Time Played"
+label_settings = SubResource("LabelSettings_v8xrh")
+
+[node name="Hide" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/TimePlayed/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "-"
+
+[node name="TimeLabel" type="RichTextLabel" parent="MarginContainer/ScrollContainer/VBoxContainer/TimePlayed"]
+layout_mode = 2
+text = "Total time played: %s
+Average round duration: %s
+
+Shortest  round: %s
+Longest round: %s
+
+Player 1: 
+%s - %s    
+Average length: %s
+
+Player 2: 
+%s - %s    
+Average length: %s"
+fit_content = true
+
+[node name="VSeparator2" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/TimePlayed"]
+layout_mode = 2
+theme_override_constants/separation = 40
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="Graph" parent="MarginContainer/ScrollContainer/VBoxContainer/TimePlayed" instance=ExtResource("4_ty1uy")]
+layout_mode = 2
+size_flags_horizontal = 4
+title = "Round Lengths"
+x_axis_title = "Rounds"
+y_axis_title = "Round Length (s)"
+
+[node name="VSeparator3" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="Wins" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Wins"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Wins/VBoxContainer"]
+layout_mode = 2
+text = "Wins"
+label_settings = SubResource("LabelSettings_v8xrh")
+
+[node name="Hide" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/Wins/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "-"
+
+[node name="WinsLabel" type="RichTextLabel" parent="MarginContainer/ScrollContainer/VBoxContainer/Wins"]
+layout_mode = 2
+text = "Longest Streak: %s
+
+Player 1:
+Win Rate: %s%
+Wins: %s
+Current Streak: %s rounds
+Longest Streak: %s rounds
+
+Player 2:
+Win Rate: %s%
+Wins: %s
+Current Streak: %s rounds
+Longest Streak: %s rounds
+
+Historical: 
+Highest Winrate: %s% by %s"
+fit_content = true
+
+[node name="VSeparator2" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/Wins"]
+layout_mode = 2
+theme_override_constants/separation = 40
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="Graph" parent="MarginContainer/ScrollContainer/VBoxContainer/Wins" instance=ExtResource("4_ty1uy")]
+layout_mode = 2
+size_flags_horizontal = 4
+title = "Wins"
+x_axis_title = "Rounds"
+y_axis_title = "Win Rate"
+
+[node name="StreakGraph" parent="MarginContainer/ScrollContainer/VBoxContainer" instance=ExtResource("4_ty1uy")]
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("3_dpoww")
+title = "Streak   (Up Red | Down Blue)"
+x_axis_title = "Rounds"
+y_axis_title = "Streak"
+
+[node name="MoreInfo" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+script = ExtResource("2_mmusr")
+
+[node name="BG" type="Panel" parent="MoreInfo"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2xhbv")
+
+[node name="MarginContainer" type="MarginContainer" parent="MoreInfo/BG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MoreInfo/BG/MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Icon" type="TextureRect" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/Header"]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+texture = ExtResource("2_6ef6v")
+
+[node name="Title" type="Label" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/Header"]
+layout_mode = 2
+text = "Unit Name"
+label_settings = SubResource("LabelSettings_qgwp2")
+
+[node name="P1Wins" type="Label" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/Header"]
+modulate = Color(1, 0, 0.0838442, 1)
+layout_mode = 2
+text = "1"
+
+[node name="P2Wins" type="Label" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/Header"]
+modulate = Color(0, 0.458608, 1, 1)
+layout_mode = 2
+text = "1"
+
+[node name="VSeparator2" type="HSeparator" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="Graph" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer" instance=ExtResource("4_ty1uy")]
+layout_mode = 2
+size_flags_horizontal = 4
+title = "Win Rate"
+x_axis_title = "Rounds"
+y_axis_title = "Win Rate (%)"
+
+[node name="VSeparator4" type="HSeparator" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="BestWith" type="VBoxContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestWith"]
+layout_mode = 2
+
+[node name="Expand" type="Button" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestWith/HBoxContainer"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "+"
+
+[node name="BestWith" type="Label" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestWith/HBoxContainer"]
+layout_mode = 2
+text = "Best With"
+label_settings = SubResource("LabelSettings_v8xrh")
+
+[node name="List" type="GridContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestWith"]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 5
+
+[node name="VSeparator3" type="HSeparator" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxEmpty_18hgf")
+
+[node name="BestAgainst" type="VBoxContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestAgainst"]
+layout_mode = 2
+
+[node name="Expand" type="Button" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestAgainst/HBoxContainer"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "+"
+
+[node name="BestWith" type="Label" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestAgainst/HBoxContainer"]
+layout_mode = 2
+text = "Best Against"
+label_settings = SubResource("LabelSettings_v8xrh")
+
+[node name="List" type="GridContainer" parent="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestAgainst"]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 5
+
+[connection signal="text_changed" from="MarginContainer/ScrollContainer/VBoxContainer/Search" to="." method="_on_search_text_changed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Rounds/ShowRound" to="." method="_on_show_round_pressed"]
+[connection signal="drag_ended" from="MarginContainer/ScrollContainer/VBoxContainer/Rounds/RoundsSlider" to="." method="_on_rounds_slider_drag_ended"]
+[connection signal="value_changed" from="MarginContainer/ScrollContainer/VBoxContainer/Rounds/RoundsSlider" to="." method="rounds_slider_update"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UnitWins/Name" to="." method="_on_name_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UnitWins/Rate" to="." method="_on_rate_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UnitWins/Score" to="." method="_on_score_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UnitWins/Wins" to="." method="_on_wins_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UnitWins/Losses" to="." method="_on_losses_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UnitWins/Rounds" to="." method="_on_rounds_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UnitWins/Price" to="." method="_on_price_pressed"]
+[connection signal="pressed" from="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestWith/HBoxContainer/Expand" to="." method="_on_expand_best_with_pressed"]
+[connection signal="pressed" from="MoreInfo/BG/MarginContainer/ScrollContainer/VBoxContainer/BestAgainst/HBoxContainer/Expand" to="." method="_on_expand_best_against_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcnkmr125ax3q"
+path="res://.godot/imported/Ich bin eine Spinne aaaaaah.mp3-40f00c000e6a0f88ad1eab418ffdc05b.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Ich bin eine Spinne aaaaaah.mp3"
+dest_files=["res://.godot/imported/Ich bin eine Spinne aaaaaah.mp3-40f00c000e6a0f88ad1eab418ffdc05b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

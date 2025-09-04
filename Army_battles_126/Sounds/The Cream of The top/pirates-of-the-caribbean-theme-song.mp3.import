@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://crgr1cle1d7mc"
+path="res://.godot/imported/pirates-of-the-caribbean-theme-song.mp3-6348fc08b4f9e735fdeb4a3f17aa6de9.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/pirates-of-the-caribbean-theme-song.mp3"
+dest_files=["res://.godot/imported/pirates-of-the-caribbean-theme-song.mp3-6348fc08b4f9e735fdeb4a3f17aa6de9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

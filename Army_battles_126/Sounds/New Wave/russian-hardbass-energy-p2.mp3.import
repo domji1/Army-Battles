@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dc730ru264e8g"
+path="res://.godot/imported/russian-hardbass-energy-p2.mp3-f52c7b4cbe6d192e64dceaae3ca52caa.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/russian-hardbass-energy-p2.mp3"
+dest_files=["res://.godot/imported/russian-hardbass-energy-p2.mp3-f52c7b4cbe6d192e64dceaae3ca52caa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://5y2cbui0gukt"]
+
+[ext_resource type="Script" path="res://Projectiles/Punch.gd" id="1_idryn"]
+[ext_resource type="Texture2D" uid="uid://3p7f24yhhwhc" path="res://Sprites/1 of 100 punches.png" id="2_dkclq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5b0uj"]
+radius = 15.0
+
+[node name="Punch" type="Area2D"]
+scale = Vector2(0.2, 0.2)
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_idryn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5b0uj")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_dkclq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

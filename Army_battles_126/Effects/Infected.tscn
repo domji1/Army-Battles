@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://dopctljy7qh53"]
+
+[ext_resource type="Texture2D" uid="uid://bkljlfiiqpask" path="res://Sprites/Infected.png" id="1_4xeph"]
+[ext_resource type="Script" path="res://Effects/Infected.gd" id="2_k6xc5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tyugh"]
+radius = 2834.67
+
+[sub_resource type="Curve" id="Curve_nba7o"]
+max_value = 5.0
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 3.99644), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Infected" type="Sprite2D"]
+z_index = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_4xeph")
+script = ExtResource("2_k6xc5")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_tyugh")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(0, -1.33333)
+scale = Vector2(2, 2)
+amount = 100
+preprocess = 1.0
+speed_scale = 0.5
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 100.0
+gravity = Vector2(0, 0)
+angle_min = -720.0
+scale_amount_min = 0.8
+scale_amount_curve = SubResource("Curve_nba7o")
+color = Color(0, 1, 0, 1)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

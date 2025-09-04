@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7sj1v8u03u7s"
+path="res://.godot/imported/ich_hab_ganis_gemakt.mp3-117f2ed5146d41c23ba712d02327a283.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/ich_hab_ganis_gemakt.mp3"
+dest_files=["res://.godot/imported/ich_hab_ganis_gemakt.mp3-117f2ed5146d41c23ba712d02327a283.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

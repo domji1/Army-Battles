@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cf8bbx255pmu3"
+path="res://.godot/imported/human being.mp3-a61b4ca0cd4f246a5cee3973725ef0d3.mp3str"
+
+[deps]
+
+source_file="res://Sounds/No/human being.mp3"
+dest_files=["res://.godot/imported/human being.mp3-a61b4ca0cd4f246a5cee3973725ef0d3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

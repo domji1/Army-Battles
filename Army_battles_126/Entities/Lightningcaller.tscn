@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://bsx6q6u8acvu6"]
+
+[ext_resource type="Script" path="res://Entities/Lightningcaller.gd" id="1_7b51c"]
+[ext_resource type="Texture2D" uid="uid://cugo4xdyi7xa0" path="res://Sprites/Lightningcaller.png" id="1_10qtb"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_yd1dr"]
+[ext_resource type="AudioStream" uid="uid://dphh4mpn0xlar" path="res://Sounds/Archer/Bow Impact Sound.mp3" id="5_228wc"]
+[ext_resource type="AudioStream" uid="uid://ywb6e362bll1" path="res://Sounds/Archer/Crossbow Firing Sound.mp3" id="6_ipx2v"]
+[ext_resource type="Texture2D" uid="uid://ddns3sh5s6kow" path="res://Sprites/Lighthit.png" id="6_mo6xc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="Curve" id="Curve_w8tim"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.50838, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Lightningcaller" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_7b51c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_10qtb")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 5
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Shoot" parent="." instance=ExtResource("4_yd1dr")]
+volume_db = -5.0
+sound = Array[AudioStream]([ExtResource("5_228wc"), ExtResource("6_ipx2v")])
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = -1
+scale = Vector2(4, 4)
+amount = 150
+local_coords = true
+texture = ExtResource("6_mo6xc")
+emission_shape = 1
+emission_sphere_radius = 90.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_w8tim")

@@ -1,0 +1,72 @@
+[gd_scene load_steps=13 format=3 uid="uid://rd7hukvt0b8j"]
+
+[ext_resource type="Script" path="res://Entities/Troopeater.gd" id="1_adkq7"]
+[ext_resource type="Texture2D" uid="uid://d2xh7spyoxqn4" path="res://Sprites/Troopeater.png" id="2_der4j"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_i4acq"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_qw5gt"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_ict3e"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_pafbi"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_aoy1j"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_frrhe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xsllk"]
+radius = 54.0
+
+[sub_resource type="Curve" id="Curve_a7ggw"]
+max_value = 10.0
+_data = [Vector2(0, 2.48337), 0.0, 0.0, 0, 0, Vector2(0.494413, 10), 0.0, 0.0, 0, 0, Vector2(1, 2.48337), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Troopeater" type="CharacterBody2D" groups=["Entity", "Troopeater"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_adkq7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_der4j")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_i4acq")]
+sound = Array[AudioStream]([ExtResource("4_qw5gt"), ExtResource("5_ict3e"), ExtResource("6_pafbi"), ExtResource("7_aoy1j"), ExtResource("8_frrhe")])
+
+[node name="Area2D2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+scale = Vector2(1e-05, 1e-05)
+shape = SubResource("CircleShape2D_xsllk")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = -1
+amount = 200
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 100.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+scale_amount_curve = SubResource("Curve_a7ggw")
+
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

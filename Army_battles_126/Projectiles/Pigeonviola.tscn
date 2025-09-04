@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4vcjhwhuvp1y"]
+
+[ext_resource type="Script" path="res://Projectiles/Pigeonviola.gd" id="1_5sg83"]
+[ext_resource type="PackedScene" uid="uid://dew7l45o7j7y4" path="res://Projectiles/Pigeonviolashot.tscn" id="1_bs1dy"]
+
+[node name="Pigeonviola" type="Node2D"]
+script = ExtResource("1_5sg83")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="Pigeonviolashot" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-7, 8)
+rotation = 2.0944
+scale = Vector2(0.25, 0.25)
+coloring = Color(1, 0, 0, 1)
+
+[node name="Pigeonviolashot5" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(-4, 10)
+rotation = 1.91986
+scale = Vector2(0.25, 0.25)
+coloring = Color(0, 0, 1, 1)
+
+[node name="Pigeonviolashot6" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(1, 0.5, 0, 1)
+position = Vector2(-4, -10)
+rotation = -1.91986
+scale = Vector2(0.25, 0.25)
+coloring = Color(1, 0.501961, 0, 1)
+
+[node name="Pigeonviolashot7" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(1, 0.5, 0, 1)
+position = Vector2(0, -11)
+rotation = -1.5708
+scale = Vector2(0.25, 0.25)
+coloring = Color(1.92523e-07, 0.77621, 0.559971, 1)
+
+[node name="Pigeonviolashot8" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(1, 0.5, 0, 1)
+position = Vector2(0, 11)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+coloring = Color(0.851678, 0.469309, 1, 1)
+
+[node name="Pigeonviolashot4" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(-10, 5)
+rotation = 2.61799
+scale = Vector2(0.25, 0.25)
+coloring = Color(1, 1, 0, 1)
+
+[node name="Pigeonviolashot2" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(-7, -8)
+rotation = -2.0944
+scale = Vector2(0.25, 0.25)
+coloring = Color(0, 1, 0, 1)
+
+[node name="Pigeonviolashot3" parent="." instance=ExtResource("1_bs1dy")]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(-10, -5)
+rotation = -2.61799
+scale = Vector2(0.25, 0.25)
+coloring = Color(1, 0, 1, 1)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,70 @@
+[gd_scene load_steps=13 format=3 uid="uid://cpa2u7cdrbrej"]
+
+[ext_resource type="Texture2D" uid="uid://c6ihq0624sg8v" path="res://Sprites/Resurectingzombie.png" id="1_cnrkh"]
+[ext_resource type="Script" path="res://Entities/Resurectingzombie.gd" id="1_e1ux0"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_3kxvx"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_a5jks"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_b4ylp"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_i5jqn"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_ktc30"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_l74o8"]
+[ext_resource type="Texture2D" uid="uid://bd511oufj7abu" path="res://Sprites/Moledown.png" id="8_sqndn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="LabelSettings" id="LabelSettings_ceijm"]
+font_size = 360
+
+[node name="Resurectingzombie" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_e1ux0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("1_cnrkh")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_3kxvx")]
+sound = Array[AudioStream]([ExtResource("4_a5jks"), ExtResource("5_b4ylp"), ExtResource("6_i5jqn"), ExtResource("7_ktc30"), ExtResource("8_l74o8")])
+
+[node name="Resurection" type="Timer" parent="."]
+one_shot = true
+
+[node name="Bones" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.75)
+texture = ExtResource("8_sqndn")
+
+[node name="Label" type="Label" parent="Bones"]
+self_modulate = Color(0, 0, 0, 1)
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 616.0
+offset_bottom = 471.0
+scale = Vector2(0.075, 0.075)
+text = "1"
+label_settings = SubResource("LabelSettings_ceijm")
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Resurection" to="." method="_on_resurection_timeout"]

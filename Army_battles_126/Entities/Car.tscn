@@ -1,0 +1,90 @@
+[gd_scene load_steps=12 format=3 uid="uid://1mdmxubtsayc"]
+
+[ext_resource type="Script" path="res://Entities/Car.gd" id="1_i633y"]
+[ext_resource type="Texture2D" uid="uid://glg3yh304krj" path="res://Sprites/Car.png" id="2_ptbp7"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_u2qeq"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_v5hf0"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_odvgp"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_7vq4r"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_txjbx"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_g0ore"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wavpj"]
+radius = 30.0
+
+[node name="Car" type="CharacterBody2D" groups=["Entity", "Incar"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_i633y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ptbp7")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Attack2" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_u2qeq")]
+sound = Array[AudioStream]([ExtResource("4_v5hf0"), ExtResource("5_odvgp"), ExtResource("6_7vq4r"), ExtResource("7_txjbx"), ExtResource("8_g0ore")])
+
+[node name="Area2D2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+shape = SubResource("CircleShape2D_wavpj")
+
+[node name="1" type="Marker2D" parent="."]
+position = Vector2(20, -44)
+
+[node name="2" type="Marker2D" parent="."]
+position = Vector2(20, 44)
+
+[node name="3" type="Marker2D" parent="."]
+position = Vector2(-20, -44)
+
+[node name="4" type="Marker2D" parent="."]
+position = Vector2(-20, 44)
+
+[node name="5" type="Marker2D" parent="."]
+position = Vector2(-60, 0)
+
+[node name="6" type="Marker2D" parent="."]
+position = Vector2(-60, 44)
+
+[node name="7" type="Marker2D" parent="."]
+position = Vector2(60, -44)
+
+[node name="8" type="Marker2D" parent="."]
+position = Vector2(60, 44)
+
+[node name="9" type="Marker2D" parent="."]
+position = Vector2(-60, -44)
+
+[node name="10" type="Marker2D" parent="."]
+position = Vector2(60, 0)
+
+[connection signal="timeout" from="Attack2" to="." method="_on_attack_2_timeout"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0sv5n34jpryx"]
+
+[ext_resource type="Texture2D" uid="uid://drgwu3y0cycqh" path="res://Sprites/Heart.png" id="1_s0kgg"]
+[ext_resource type="Script" path="res://Effects/Lifeloss.gd" id="2_p5ghi"]
+
+[sub_resource type="Curve" id="Curve_mmxlh"]
+max_value = 2.0
+_data = [Vector2(0, 0.484323), 0.0, 0.0, 0, 0, Vector2(0.519553, 2), 0.0, 0.0, 0, 0, Vector2(1, 0.490499), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Lifeloss" type="CPUParticles2D"]
+scale = Vector2(2, 2)
+emitting = false
+amount = 20
+one_shot = true
+speed_scale = 1.8
+explosiveness = 0.8
+texture = ExtResource("1_s0kgg")
+spread = 20.0
+gravity = Vector2(2.08165e-12, 2.08165e-12)
+initial_velocity_min = 90.91
+initial_velocity_max = 90.91
+scale_amount_curve = SubResource("Curve_mmxlh")
+script = ExtResource("2_p5ghi")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

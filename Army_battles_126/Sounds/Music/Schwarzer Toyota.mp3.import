@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cu80w7xo4i4sx"
+path="res://.godot/imported/Schwarzer Toyota.mp3-f60d840d07433f20318bd8afbee2371e.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Music/Schwarzer Toyota.mp3"
+dest_files=["res://.godot/imported/Schwarzer Toyota.mp3-f60d840d07433f20318bd8afbee2371e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

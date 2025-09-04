@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://tce6yhhc12mm"
+path="res://.godot/imported/oh-the-misery_UJI6Cel.mp3-18cba46d902825e25dd95dd6c3853625.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/oh-the-misery_UJI6Cel.mp3"
+dest_files=["res://.godot/imported/oh-the-misery_UJI6Cel.mp3-18cba46d902825e25dd95dd6c3853625.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

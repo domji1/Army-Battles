@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dyk5t08v70sdx"
+path="res://.godot/imported/oh-my-god-bro-oh-hell-nah-man.mp3-e8126ba50d263730aaa4f01e24e4d0a1.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/oh-my-god-bro-oh-hell-nah-man.mp3"
+dest_files=["res://.godot/imported/oh-my-god-bro-oh-hell-nah-man.mp3-e8126ba50d263730aaa4f01e24e4d0a1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,67 @@
+[gd_scene load_steps=12 format=3 uid="uid://capykorcbx33y"]
+
+[ext_resource type="Script" path="res://Entities/Bossmech.gd" id="1_hbxic"]
+[ext_resource type="Texture2D" uid="uid://cwhnrld6tgjsk" path="res://Sprites/Bossmech.png" id="2_a3k0o"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_msg4c"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_oqfem"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_i4wl3"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_f15qj"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_ir380"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_0wpt4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="LabelSettings" id="LabelSettings_5aies"]
+font_size = 160
+
+[node name="Bossmech" type="CharacterBody2D" groups=["Entity", "turtle"]]
+position = Vector2(0, -2)
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_hbxic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_a3k0o")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Attack2" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_msg4c")]
+sound = Array[AudioStream]([ExtResource("4_oqfem"), ExtResource("5_i4wl3"), ExtResource("6_f15qj"), ExtResource("7_ir380"), ExtResource("8_0wpt4")])
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(28, 0)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -44.0
+offset_top = 20.0
+offset_right = 364.0
+offset_bottom = 239.0
+rotation = -1.5708
+scale = Vector2(0.1, 0.1)
+text = "BOSS"
+label_settings = SubResource("LabelSettings_5aies")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://demi03ow0jtyk"
+path="res://.godot/imported/counter-strike-jingle-cs-radio-enemy-spotted.mp3-848464634922aead33c42ac396c57890.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/counter-strike-jingle-cs-radio-enemy-spotted.mp3"
+dest_files=["res://.godot/imported/counter-strike-jingle-cs-radio-enemy-spotted.mp3-848464634922aead33c42ac396c57890.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

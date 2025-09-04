@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cl1f7pyiea5g3"]
+
+[ext_resource type="Texture2D" uid="uid://dqs064gf8kt5a" path="res://Sprites/Poison.png" id="1_d8nnb"]
+[ext_resource type="Script" path="res://Effects/Poison.gd" id="2_732vd"]
+
+[node name="Poisen" type="Sprite2D"]
+modulate = Color(1, 0, 1, 1)
+z_index = 1
+rotation = 2.56563
+texture = ExtResource("1_d8nnb")
+script = ExtResource("2_732vd")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

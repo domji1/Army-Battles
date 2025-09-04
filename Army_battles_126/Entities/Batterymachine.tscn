@@ -1,0 +1,86 @@
+[gd_scene load_steps=15 format=3 uid="uid://b2jhbxqtw3vij"]
+
+[ext_resource type="Script" path="res://Entities/Batterymachine.gd" id="1_3mtua"]
+[ext_resource type="Texture2D" uid="uid://f0ati4iqynvs" path="res://Sprites/Batterymachine.png" id="1_jmdyu"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_vpaq1"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_b5apc"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_8uglw"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_jsynq"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_ka72y"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_q1jap"]
+[ext_resource type="AudioStream" uid="uid://dphh4mpn0xlar" path="res://Sounds/Archer/Bow Impact Sound.mp3" id="9_rxi83"]
+[ext_resource type="AudioStream" uid="uid://ywb6e362bll1" path="res://Sounds/Archer/Crossbow Firing Sound.mp3" id="10_6snb1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6kae5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lhbeh"]
+bg_color = Color(0, 0.6, 0, 1)
+corner_detail = 1
+
+[node name="Batterymachine" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_3mtua")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_jmdyu")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Attack2" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_vpaq1")]
+sound = Array[AudioStream]([ExtResource("4_b5apc"), ExtResource("5_8uglw"), ExtResource("6_jsynq"), ExtResource("7_ka72y"), ExtResource("8_q1jap")])
+
+[node name="Energy" type="Node2D" parent="."]
+position = Vector2(-1.8, -0.38)
+scale = Vector2(0.9, 0.82)
+
+[node name="ProgressBar" type="ProgressBar" parent="Energy"]
+offset_left = -8.0
+offset_top = -13.0
+offset_right = 13.0
+offset_bottom = 14.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_6kae5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lhbeh")
+step = 0.001
+value = 100.0
+show_percentage = false
+
+[node name="Energyloss" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(20, 0)
+
+[node name="Shoot" parent="." instance=ExtResource("3_vpaq1")]
+volume_db = -5.0
+sound = Array[AudioStream]([ExtResource("9_rxi83"), ExtResource("10_6snb1")])
+
+[connection signal="timeout" from="Energyloss" to="." method="_on_energyloss_timeout"]

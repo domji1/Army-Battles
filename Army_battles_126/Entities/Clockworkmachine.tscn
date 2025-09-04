@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://twspbv1deqbj"]
+
+[ext_resource type="Texture2D" uid="uid://c6m01mbbcq5h0" path="res://Sprites/Clockworkmachine2.png" id="1_5mgsx"]
+[ext_resource type="Script" path="res://Entities/Clockworkmachine.gd" id="1_hhrdp"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_deqjr"]
+[ext_resource type="AudioStream" uid="uid://dc4pyrtjpja8" path="res://Sounds/Sniper/gun-shot-1-7069.mp3" id="5_of4po"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Clockworkmachine" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_hhrdp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5mgsx")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Pointer" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Pointer"]
+offset_left = -1.0
+offset_top = -14.0
+offset_right = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Shoot" parent="." instance=ExtResource("4_deqjr")]
+volume_db = -10.0
+sound = Array[AudioStream]([ExtResource("5_of4po")])

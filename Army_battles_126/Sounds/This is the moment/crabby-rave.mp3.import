@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://kccfnwr78q2b"
+path="res://.godot/imported/crabby-rave.mp3-8b35dd90d4b0516b9ac7a7629135c9d0.mp3str"
+
+[deps]
+
+source_file="res://Sounds/This is the moment/crabby-rave.mp3"
+dest_files=["res://.godot/imported/crabby-rave.mp3-8b35dd90d4b0516b9ac7a7629135c9d0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

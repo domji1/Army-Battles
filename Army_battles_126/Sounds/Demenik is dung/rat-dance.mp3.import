@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://38x5783e37wp"
+path="res://.godot/imported/rat-dance.mp3-eefe45580e03e7a97370ab4305593c06.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/rat-dance.mp3"
+dest_files=["res://.godot/imported/rat-dance.mp3-eefe45580e03e7a97370ab4305593c06.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

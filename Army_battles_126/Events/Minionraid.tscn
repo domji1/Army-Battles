@@ -1,0 +1,278 @@
+[gd_scene load_steps=7 format=3 uid="uid://cwu6cj5883myd"]
+
+[ext_resource type="Script" path="res://Events/Minionraid.gd" id="1_n2cq2"]
+[ext_resource type="Texture2D" uid="uid://eoyww72y2p65" path="res://Sprites/Minion.png" id="2_tjbhm"]
+[ext_resource type="PackedScene" uid="uid://bu4t58n1uvja0" path="res://Entities/Minion.tscn" id="3_545rx"]
+
+[sub_resource type="Animation" id="Animation_f21ls"]
+resource_name = "Dance"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2.5, 2.5), Vector2(2, 2), Vector2(2.5, 2.5), Vector2(1.5, 1.5), Vector2(2, 2), Vector2(2.5, 2.5), Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.523599, -0.523599, 0.523599, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_awgx0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_117vk"]
+_data = {
+"Dance": SubResource("Animation_f21ls"),
+"RESET": SubResource("Animation_awgx0")
+}
+
+[node name="Minionraid" type="Node2D"]
+z_index = -1
+script = ExtResource("1_n2cq2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.95)
+self_modulate = Color(1, 0, 1, 1)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("2_tjbhm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_117vk")
+}
+speed_scale = 3.5
+
+[node name="Minion" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-550, 0)
+
+[node name="Minion2" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-550, -300)
+
+[node name="Minion3" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-550, -200)
+
+[node name="Minion4" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-550, -100)
+
+[node name="Minion5" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-550, 100)
+
+[node name="Minion6" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-550, 200)
+
+[node name="Minion7" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-550, 300)
+
+[node name="Minion36" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-500, 0)
+
+[node name="Minion37" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-500, -300)
+
+[node name="Minion38" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-500, -200)
+
+[node name="Minion39" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-500, -100)
+
+[node name="Minion40" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-500, 100)
+
+[node name="Minion41" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-500, 200)
+
+[node name="Minion42" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-500, 300)
+
+[node name="Minion43" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-450, 0)
+
+[node name="Minion44" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-450, -300)
+
+[node name="Minion45" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-450, -200)
+
+[node name="Minion46" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-450, -100)
+
+[node name="Minion47" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-450, 100)
+
+[node name="Minion48" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-450, 200)
+
+[node name="Minion49" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-450, 300)
+
+[node name="Minion50" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-400, 0)
+
+[node name="Minion51" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-400, -300)
+
+[node name="Minion52" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-400, -200)
+
+[node name="Minion53" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-400, -100)
+
+[node name="Minion54" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-400, 100)
+
+[node name="Minion55" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-400, 200)
+
+[node name="Minion56" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(-400, 300)
+
+[node name="Minion8" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(550, 0)
+player = 2
+
+[node name="Minion9" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(550, -300)
+player = 2
+
+[node name="Minion10" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(550, -200)
+player = 2
+
+[node name="Minion11" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(550, -100)
+player = 2
+
+[node name="Minion12" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(550, 100)
+player = 2
+
+[node name="Minion13" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(550, 200)
+player = 2
+
+[node name="Minion14" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(550, 300)
+player = 2
+
+[node name="Minion15" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(500, 0)
+player = 2
+
+[node name="Minion16" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(500, -300)
+player = 2
+
+[node name="Minion17" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(500, -200)
+player = 2
+
+[node name="Minion18" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(500, -100)
+player = 2
+
+[node name="Minion19" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(500, 100)
+player = 2
+
+[node name="Minion20" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(500, 200)
+player = 2
+
+[node name="Minion21" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(500, 300)
+player = 2
+
+[node name="Minion22" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(450, 0)
+player = 2
+
+[node name="Minion23" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(450, -300)
+player = 2
+
+[node name="Minion24" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(450, -200)
+player = 2
+
+[node name="Minion25" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(450, -100)
+player = 2
+
+[node name="Minion26" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(450, 100)
+player = 2
+
+[node name="Minion27" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(450, 200)
+player = 2
+
+[node name="Minion28" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(450, 300)
+player = 2
+
+[node name="Minion29" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(400, 0)
+player = 2
+
+[node name="Minion30" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(400, -300)
+player = 2
+
+[node name="Minion31" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(400, -200)
+player = 2
+
+[node name="Minion32" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(400, -100)
+player = 2
+
+[node name="Minion33" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(400, 100)
+player = 2
+
+[node name="Minion34" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(400, 200)
+player = 2
+
+[node name="Minion35" parent="." instance=ExtResource("3_545rx")]
+position = Vector2(400, 300)
+player = 2

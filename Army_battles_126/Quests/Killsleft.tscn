@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmwr4jy68ttdl"]
+
+[ext_resource type="Script" path="res://Quests/Killsleft.gd" id="1_n8iqw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m4utg"]
+font_size = 360
+
+[node name="Killsleft" type="Node2D"]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_n8iqw")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -994.0
+offset_top = -244.0
+offset_right = 994.0
+offset_bottom = 247.0
+text = "20"
+label_settings = SubResource("LabelSettings_m4utg")
+horizontal_alignment = 1

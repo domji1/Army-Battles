@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://br6hlfyg6i126"
+path="res://.godot/imported/minecraft-1.mp3-ebfd36aa8f4be3c6cb433fd967ed41c0.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/minecraft-1.mp3"
+dest_files=["res://.godot/imported/minecraft-1.mp3-ebfd36aa8f4be3c6cb433fd967ed41c0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

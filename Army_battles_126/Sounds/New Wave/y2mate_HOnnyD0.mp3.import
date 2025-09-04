@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ccolkbe7my7ks"
+path="res://.godot/imported/y2mate_HOnnyD0.mp3-5680c956fe6f67ded9a98f7f9efabff0.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/y2mate_HOnnyD0.mp3"
+dest_files=["res://.godot/imported/y2mate_HOnnyD0.mp3-5680c956fe6f67ded9a98f7f9efabff0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

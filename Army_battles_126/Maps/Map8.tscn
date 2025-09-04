@@ -1,0 +1,69 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1xwahvenkn88"]
+
+[ext_resource type="Script" path="res://Maps/Map8.gd" id="1_2m14s"]
+[ext_resource type="Texture2D" uid="uid://de1sgpg6eqyoo" path="res://Tiles/Sand.png" id="1_usmmd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snmq1"]
+size = Vector2(396, 253)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_degk1"]
+size = Vector2(396, 253)
+
+[node name="Map8" type="Node2D"]
+script = ExtResource("1_2m14s")
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_usmmd")
+stretch_mode = 1
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(576, 330)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 378.0
+offset_top = -22.0
+offset_right = 774.0
+offset_bottom = 236.0
+color = Color(0.151276, 0.151276, 0.151276, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = 378.0
+offset_top = 682.0
+offset_right = 774.0
+offset_bottom = 940.0
+scale = Vector2(1, -1)
+color = Color(0.151276, 0.151276, 0.151276, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(576, 109.5)
+shape = SubResource("RectangleShape2D_snmq1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(576, 550.5)
+shape = SubResource("RectangleShape2D_degk1")
+
+[node name="Down" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Down"]
+position = Vector2(576, 109.5)
+scale = Vector2(1.05, 0.95)
+shape = SubResource("RectangleShape2D_degk1")
+
+[node name="Up" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Up"]
+position = Vector2(576, 550.5)
+scale = Vector2(1.05, 0.95)
+shape = SubResource("RectangleShape2D_degk1")

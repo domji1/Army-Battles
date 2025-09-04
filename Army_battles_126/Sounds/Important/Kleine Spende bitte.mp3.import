@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cchnb07rdnjwe"
+path="res://.godot/imported/Kleine Spende bitte.mp3-bba58003ec667fb0b88ad37e5b6a25fb.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Kleine Spende bitte.mp3"
+dest_files=["res://.godot/imported/Kleine Spende bitte.mp3-bba58003ec667fb0b88ad37e5b6a25fb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

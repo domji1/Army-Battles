@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmdityh4p5nb2"]
+
+[ext_resource type="Texture2D" uid="uid://bd511oufj7abu" path="res://Sprites/Moledown.png" id="1_1twm2"]
+[ext_resource type="Script" path="res://Effects/Warpminemarker.gd" id="2_k0yue"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jvx3y"]
+font_size = 360
+
+[node name="Warpminemarker" type="Sprite2D"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_1twm2")
+script = ExtResource("2_k0yue")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="Label" type="Label" parent="."]
+self_modulate = Color(0, 0, 0, 1)
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 616.0
+offset_bottom = 471.0
+scale = Vector2(0.075, 0.075)
+text = "60"
+label_settings = SubResource("LabelSettings_jvx3y")
+horizontal_alignment = 1
+
+[node name="Timer2" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

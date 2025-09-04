@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2jxlsjob5al8"]
+
+[ext_resource type="Texture2D" uid="uid://3m6hkv8m6t38" path="res://Sprites/Speedbuff.png" id="1_uciai"]
+
+[node name="Speedbuff" type="Sprite2D"]
+modulate = Color(1, 0, 1, 1)
+z_index = 1
+position = Vector2(23, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_uciai")

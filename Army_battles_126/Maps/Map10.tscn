@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgqib0c647p8x"]
+
+[ext_resource type="Texture2D" uid="uid://de1sgpg6eqyoo" path="res://Tiles/Sand.png" id="1_o5sa6"]
+[ext_resource type="PackedScene" uid="uid://ck3laq2qtqg2q" path="res://Maps/Mapelements/Containedgold.tscn" id="2_0y8ul"]
+
+[node name="Map10" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_o5sa6")
+stretch_mode = 1
+
+[node name="Containedgold" parent="." instance=ExtResource("2_0y8ul")]
+position = Vector2(76, 474)
+
+[node name="Containedgold5" parent="." instance=ExtResource("2_0y8ul")]
+position = Vector2(76, 324)
+
+[node name="Containedgold6" parent="." instance=ExtResource("2_0y8ul")]
+position = Vector2(1076, 324)
+player = 2
+
+[node name="Containedgold2" parent="." instance=ExtResource("2_0y8ul")]
+position = Vector2(76, 174)
+
+[node name="Containedgold3" parent="." instance=ExtResource("2_0y8ul")]
+position = Vector2(1076, 174)
+player = 2
+
+[node name="Containedgold4" parent="." instance=ExtResource("2_0y8ul")]
+position = Vector2(1076, 474)
+player = 2

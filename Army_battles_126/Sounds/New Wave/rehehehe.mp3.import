@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cc5qswde12ec2"
+path="res://.godot/imported/rehehehe.mp3-8a375aeea745e1cb94b08cb980a2ed12.mp3str"
+
+[deps]
+
+source_file="res://Sounds/New Wave/rehehehe.mp3"
+dest_files=["res://.godot/imported/rehehehe.mp3-8a375aeea745e1cb94b08cb980a2ed12.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

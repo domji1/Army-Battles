@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3 uid="uid://bp2cu6ihcbgoh"]
+
+[ext_resource type="Script" path="res://Entities/Alien.gd" id="1_ekow5"]
+[ext_resource type="Texture2D" uid="uid://4v1sixo04txk" path="res://Sprites/Alien.png" id="2_tc0mr"]
+[ext_resource type="Texture2D" uid="uid://d0p6k2xe5psju" path="res://Sprites/Aliengun.png" id="3_jxwjp"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_5g2tx"]
+[ext_resource type="AudioStream" uid="uid://dphh4mpn0xlar" path="res://Sounds/Archer/Bow Impact Sound.mp3" id="5_7a5hf"]
+[ext_resource type="AudioStream" uid="uid://ywb6e362bll1" path="res://Sounds/Archer/Crossbow Firing Sound.mp3" id="6_gv7us"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Alien" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_ekow5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tc0mr")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(24, 0)
+scale = Vector2(0.5, 1)
+texture = ExtResource("3_jxwjp")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(28, 0)
+
+[node name="Shoot" parent="." instance=ExtResource("4_5g2tx")]
+volume_db = -5.0
+sound = Array[AudioStream]([ExtResource("5_7a5hf"), ExtResource("6_gv7us")])

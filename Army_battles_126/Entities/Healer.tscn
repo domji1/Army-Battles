@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://rbl8d6fv1cj7"]
+
+[ext_resource type="Script" path="res://Entities/Healer.gd" id="1_ttw5j"]
+[ext_resource type="Texture2D" uid="uid://mxj45xvw224g" path="res://Sprites/Healer.png" id="2_owqb4"]
+[ext_resource type="AudioStream" uid="uid://0x7qph7gfanx" path="res://Sounds/Healer/power-up-sparkle-1-177983.mp3" id="4_aa5e3"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="4_ygqr7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Healer" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_ttw5j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_owqb4")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 5
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Heal" parent="." instance=ExtResource("4_ygqr7")]
+volume_db = -5.0
+sound = Array[AudioStream]([ExtResource("4_aa5e3")])

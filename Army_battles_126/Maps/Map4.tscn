@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8mc5x2q8hcfj"]
+
+[ext_resource type="Texture2D" uid="uid://de1sgpg6eqyoo" path="res://Tiles/Sand.png" id="1_4iqx5"]
+[ext_resource type="PackedScene" uid="uid://cdvrtra7ie22q" path="res://Quests/Bank.tscn" id="2_pnkxo"]
+
+[node name="Map4" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1160.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_4iqx5")
+stretch_mode = 1
+
+[node name="Bank" parent="." instance=ExtResource("2_pnkxo")]
+position = Vector2(76, 174)
+
+[node name="Bank2" parent="." instance=ExtResource("2_pnkxo")]
+position = Vector2(76, 474)
+
+[node name="Bank3" parent="." instance=ExtResource("2_pnkxo")]
+position = Vector2(1076, 474)
+player = 2
+
+[node name="Bank4" parent="." instance=ExtResource("2_pnkxo")]
+position = Vector2(1076, 174)
+player = 2

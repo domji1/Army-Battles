@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://reuy0866hdwt"
+path="res://.godot/imported/bastighg-zick-zack-v4.mp3-a2d18c079ae97cb8d288dc4fa18817b7.mp3str"
+
+[deps]
+
+source_file="res://Sounds/This is the moment/bastighg-zick-zack-v4.mp3"
+dest_files=["res://.godot/imported/bastighg-zick-zack-v4.mp3-a2d18c079ae97cb8d288dc4fa18817b7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

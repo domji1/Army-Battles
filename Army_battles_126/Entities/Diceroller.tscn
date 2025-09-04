@@ -1,0 +1,63 @@
+[gd_scene load_steps=12 format=3 uid="uid://c7uqjdequ3gxk"]
+
+[ext_resource type="Script" path="res://Entities/Diceroller.gd" id="1_h5som"]
+[ext_resource type="Texture2D" uid="uid://0n36k77eiv4c" path="res://Sprites/Diceroller.png" id="1_vem2s"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_v6m1t"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_wm142"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_1hyhk"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_iilqb"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_wsiy3"]
+[ext_resource type="Texture2D" uid="uid://cmt3d7n8u0rdq" path="res://Sprites/Die.png" id="8_iu35o"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_s1v17"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Diceroller" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_h5som")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_vem2s")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Attack2" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_v6m1t")]
+sound = Array[AudioStream]([ExtResource("4_wm142"), ExtResource("5_1hyhk"), ExtResource("6_iilqb"), ExtResource("7_wsiy3"), ExtResource("8_s1v17")])
+
+[node name="Die" type="Sprite2D" parent="."]
+position = Vector2(32, 0)
+texture = ExtResource("8_iu35o")
+
+[node name="Label" type="Label" parent="Die"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -4.0
+offset_top = -12.0
+offset_right = 36.0
+offset_bottom = 11.0
+text = "?"

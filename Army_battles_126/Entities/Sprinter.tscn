@@ -1,0 +1,36 @@
+[gd_scene load_steps=10 format=3 uid="uid://365vwtsni42d"]
+
+[ext_resource type="Script" path="res://Entities/Sprinter.gd" id="1_wa6nc"]
+[ext_resource type="Texture2D" uid="uid://g1u8rb6btlsj" path="res://Sprites/Sprinter.png" id="2_m82su"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_sd0tm"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_gt1e8"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_sm2mn"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_q5s4r"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_kkota"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_7q8ic"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[node name="Sprinter" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_wa6nc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_m82su")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Sprint" parent="." instance=ExtResource("3_sd0tm")]
+sound = Array[AudioStream]([ExtResource("4_gt1e8"), ExtResource("5_sm2mn"), ExtResource("6_q5s4r"), ExtResource("7_kkota"), ExtResource("8_7q8ic")])

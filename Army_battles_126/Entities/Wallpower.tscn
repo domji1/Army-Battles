@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccrqka0c8spg5"]
+
+[ext_resource type="Script" path="res://Entities/Wallpower.gd" id="1_lq8fl"]
+[ext_resource type="Texture2D" uid="uid://clsbd0x84dnyx" path="res://Sprites/Wallpower.png" id="2_7ikox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6got8"]
+size = Vector2(30, 500)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[node name="Wallpower" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_lq8fl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_7ikox")
+
+[node name="Area2D" type="Area2D" parent="."]
+scale = Vector2(1.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(31, 0)
+shape = SubResource("RectangleShape2D_6got8")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.5)
+offset_left = 16.0
+offset_top = -250.0
+offset_right = 46.0
+offset_bottom = 250.0
+scale = Vector2(1.3, 1)
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(0, 250)

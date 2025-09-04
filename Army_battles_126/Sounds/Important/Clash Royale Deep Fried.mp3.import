@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://chwut1mh5aq18"
+path="res://.godot/imported/Clash Royale Deep Fried.mp3-60e88d82ab4bd48ac8477ce363f112f4.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Important/Clash Royale Deep Fried.mp3"
+dest_files=["res://.godot/imported/Clash Royale Deep Fried.mp3-60e88d82ab4bd48ac8477ce363f112f4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

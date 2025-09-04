@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://jmq6i0bneapa"]
+
+[ext_resource type="Script" path="res://Mightuseagain/Tactitian.gd" id="1_a1j8t"]
+[ext_resource type="Texture2D" uid="uid://ckosgqrimglxc" path="res://Sprites/Tactition.png" id="2_xqvao"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Tactition" type="CharacterBody2D" groups=["Entity"]]
+process_priority = -10
+process_physics_priority = -10
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_a1j8t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+z_index = 1
+shape = SubResource("CircleShape2D_irbf3")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("2_xqvao")
+
+[node name="Area2D" type="Area2D" parent="."]
+light_mask = 5
+visibility_layer = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+scale = Vector2(10, 10)
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true

@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmiiebv28inlx"]
+
+[ext_resource type="Script" path="res://Entities/Mantaray.gd" id="1_1im7k"]
+[ext_resource type="Texture2D" uid="uid://ditge3eqmb4mk" path="res://Sprites/Mantaray.png" id="1_dwiba"]
+[ext_resource type="Texture2D" uid="uid://6xp5xjhdb6jt" path="res://Sprites/Mantastinger.png" id="8_pldjq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Mantaray" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_1im7k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_dwiba")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Horn" type="Sprite2D" parent="."]
+position = Vector2(-30, 4.54747e-13)
+rotation = 3.14159
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_pldjq")

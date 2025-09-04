@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnpgyve4htsrk"
+path="res://.godot/imported/kamehameha.swf.mp3-e6b2b600872b4d61f030e1408cb433cf.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Demenik is dung/kamehameha.swf.mp3"
+dest_files=["res://.godot/imported/kamehameha.swf.mp3-e6b2b600872b4d61f030e1408cb433cf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

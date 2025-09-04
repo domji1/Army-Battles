@@ -1,0 +1,59 @@
+[gd_scene load_steps=13 format=3 uid="uid://pfdk5f00p3cw"]
+
+[ext_resource type="Texture2D" uid="uid://cyjj1eqj476qo" path="res://Sprites/Lightningsamurai.png" id="1_cn2wx"]
+[ext_resource type="Script" path="res://Entities/Lightningsamurai.gd" id="1_yc4xr"]
+[ext_resource type="PackedScene" uid="uid://dn0r86d5xhvev" path="res://Effects/RandomSound.tscn" id="3_sx25s"]
+[ext_resource type="AudioStream" uid="uid://bfwyjdv1w3pl7" path="res://Sounds/Minion/hard-slap-46388.mp3" id="4_o0p74"]
+[ext_resource type="AudioStream" uid="uid://coknojtc1xxgn" path="res://Sounds/Minion/block-6839.mp3" id="5_a6bpm"]
+[ext_resource type="AudioStream" uid="uid://cxar2pbta4jwb" path="res://Sounds/Minion/ough-47202.mp3" id="6_8eb08"]
+[ext_resource type="AudioStream" uid="uid://coloity48mnua" path="res://Sounds/Minion/punch-2-123106.mp3" id="7_uxwb4"]
+[ext_resource type="AudioStream" uid="uid://cof1ks4pr0v18" path="res://Sounds/Minion/punch-41105.mp3" id="8_nnib5"]
+[ext_resource type="AudioStream" uid="uid://dolgii3pejpev" path="res://Sounds/Dasher/headband-tighten-96568.mp3" id="9_ay0p0"]
+[ext_resource type="Texture2D" uid="uid://bx3dejxgek1ih" path="res://Sprites/Sword.png" id="9_mfr12"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Lightningsamurai" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_yc4xr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_cn2wx")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Attack2" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Punch" parent="." instance=ExtResource("3_sx25s")]
+sound = Array[AudioStream]([ExtResource("4_o0p74"), ExtResource("5_a6bpm"), ExtResource("6_8eb08"), ExtResource("7_uxwb4"), ExtResource("8_nnib5")])
+
+[node name="Dashsound" parent="." instance=ExtResource("3_sx25s")]
+sound = Array[AudioStream]([ExtResource("9_ay0p0")])
+
+[node name="Sword" type="Sprite2D" parent="."]
+position = Vector2(20, 0)
+rotation = -1.5708
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("9_mfr12")

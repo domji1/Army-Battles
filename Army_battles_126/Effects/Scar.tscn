@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://b27ynxl3jcafb"]
+
+[ext_resource type="Texture2D" uid="uid://xllsuhai3d5v" path="res://Sprites/Scar.png" id="1_nx1xw"]
+[ext_resource type="Script" path="res://Effects/Scar.gd" id="2_lh8a4"]
+
+[node name="Scar" type="Sprite2D"]
+modulate = Color(1, 0, 1, 1)
+z_index = 1
+texture = ExtResource("1_nx1xw")
+script = ExtResource("2_lh8a4")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://dw6ep4ptoii1i"]
+
+[ext_resource type="Script" path="res://Maps/Mapelements/Centerobelisk.gd" id="1_vnxrj"]
+[ext_resource type="Texture2D" uid="uid://ckcgd78wny1sp" path="res://Sprites/Obelisk.png" id="2_b1uqi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sysoh"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c17i0"]
+radius = 3005.64
+
+[sub_resource type="LabelSettings" id="LabelSettings_xmtvo"]
+font_size = 360
+
+[node name="Centerobelisk" type="StaticBody2D" groups=["Fortress"]]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_vnxrj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.699653, 0.699653, 0.699653, 1)
+texture = ExtResource("2_b1uqi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_sysoh")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_c17i0")
+
+[node name="Value" type="Label" parent="."]
+offset_left = -52.0
+offset_top = -42.0
+offset_right = 2048.0
+offset_bottom = 1658.0
+scale = Vector2(0.05, 0.05)
+size_flags_horizontal = 4
+text = "0"
+label_settings = SubResource("LabelSettings_xmtvo")
+horizontal_alignment = 1
+vertical_alignment = 1

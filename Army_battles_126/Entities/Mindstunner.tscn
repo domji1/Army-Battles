@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://csnq7fgymbm2m"]
+
+[ext_resource type="Texture2D" uid="uid://c7ukpowx6akks" path="res://Sprites/Mindstunner.png" id="1_8kfxw"]
+[ext_resource type="Script" path="res://Entities/Mindstunner.gd" id="1_p14ae"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[node name="Mindstunner" type="CharacterBody2D" groups=["Entity"]]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_p14ae")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_8kfxw")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Line2D" type="Line2D" parent="."]
+self_modulate = Color(1, 0, 1, 1)
+z_index = -1

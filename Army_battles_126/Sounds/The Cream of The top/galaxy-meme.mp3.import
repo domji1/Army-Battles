@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bke40e614lumh"
+path="res://.godot/imported/galaxy-meme.mp3-361cf18ad8ca6010079cb88b2df2677c.mp3str"
+
+[deps]
+
+source_file="res://Sounds/The Cream of The top/galaxy-meme.mp3"
+dest_files=["res://.godot/imported/galaxy-meme.mp3-361cf18ad8ca6010079cb88b2df2677c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

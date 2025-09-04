@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://dm02tmho82fjd"]
+
+[ext_resource type="Texture2D" uid="uid://brvf2rakyg85" path="res://Sprites/Battleram.png" id="1_fv54f"]
+[ext_resource type="Script" path="res://Entities/Battleram.gd" id="1_pxu11"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irbf3"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7d3n"]
+radius = 62616.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xcd31"]
+radius = 18.0
+
+[node name="Battleram" type="CharacterBody2D" groups=["Entity"]]
+modulate = Color(1, 0.5, 0.5, 1)
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_pxu11")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irbf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1, 1.2)
+texture = ExtResource("1_fv54f")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_y7d3n")
+
+[node name="Attack" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Hit" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hit"]
+shape = SubResource("CircleShape2D_xcd31")

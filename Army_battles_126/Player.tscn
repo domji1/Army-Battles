@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://cacdvtyrm3v5o"]
+
+[ext_resource type="Script" path="res://Player.gd" id="1_os5fa"]
+[ext_resource type="Texture2D" uid="uid://eoyww72y2p65" path="res://Sprites/Minion.png" id="2_1sqkq"]
+[ext_resource type="Texture2D" uid="uid://thoquh2hw67c" path="res://Sprites/Questionmark.png" id="3_i3hvj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_12dvr"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfeph"]
+size = Vector2(16, 16)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_os5fa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_12dvr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_1sqkq")
+
+[node name="Spawnwait" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Gold" type="Label" parent="."]
+self_modulate = Color(1, 1, 0, 1)
+offset_left = -20.0
+offset_top = -27.0
+offset_right = 20.0
+offset_bottom = -4.0
+text = "1"
+horizontal_alignment = 1
+
+[node name="Goldneeded" type="Label" parent="."]
+self_modulate = Color(0.803041, 0, 0.287981, 1)
+offset_left = -20.0
+offset_top = 10.0
+offset_right = 20.0
+offset_bottom = 33.0
+text = "1"
+horizontal_alignment = 1
+
+[node name="Cogs" type="Label" parent="."]
+self_modulate = Color(0.163861, 0.163861, 0.163861, 1)
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+offset_bottom = -17.0
+text = "1"
+horizontal_alignment = 1
+
+[node name="HP" type="Label" parent="."]
+modulate = Color(1, 0, 0, 1)
+offset_left = -10.0
+offset_top = 6.0
+offset_right = 30.0
+offset_bottom = 29.0
+scale = Vector2(0.5, 0.5)
+text = "10"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_yfeph")
+
+[node name="Randomunitmarker" type="Node2D" parent="."]
+visible = false
+
+[node name="Randomunit" type="Sprite2D" parent="Randomunitmarker"]
+z_index = -1
+position = Vector2(-11, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_i3hvj")
+
+[node name="Randomunit2" type="Sprite2D" parent="Randomunitmarker"]
+z_index = -1
+position = Vector2(11, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_i3hvj")
